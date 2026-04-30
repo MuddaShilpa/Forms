@@ -1,0 +1,72 @@
+G:\MyProject\Forms\BAL\bin\Release\BAL.dll
+G:\MyProject\Forms\BAL\bin\Release\BAL.pdb
+G:\MyProject\Forms\BAL\bin\Release\DAL.dll
+G:\MyProject\Forms\BAL\bin\Release\DOL.dll
+G:\MyProject\Forms\BAL\bin\Release\Microsoft.Owin.dll
+G:\MyProject\Forms\BAL\bin\Release\Owin.dll
+G:\MyProject\Forms\BAL\bin\Release\DAL.pdb
+G:\MyProject\Forms\BAL\bin\Release\DOL.pdb
+G:\MyProject\Forms\BAL\bin\Release\Microsoft.Owin.xml
+G:\MyProject\Forms\BAL\obj\Release\BAL.csprojResolveAssemblyReference.cache
+G:\MyProject\Forms\BAL\obj\Release\BAL.dll
+G:\MyProject\Forms\BAL\obj\Release\BAL.pdb
+E:\MyProject\Forms\BAL\bin\Release\BAL.dll
+E:\MyProject\Forms\BAL\bin\Release\BAL.pdb
+E:\MyProject\Forms\BAL\bin\Release\DAL.dll
+E:\MyProject\Forms\BAL\bin\Release\DOL.dll
+E:\MyProject\Forms\BAL\bin\Release\Microsoft.Owin.dll
+E:\MyProject\Forms\BAL\bin\Release\Owin.dll
+E:\MyProject\Forms\BAL\bin\Release\DAL.pdb
+E:\MyProject\Forms\BAL\bin\Release\DOL.pdb
+E:\MyProject\Forms\BAL\bin\Release\Microsoft.Owin.xml
+E:\MyProject\Forms\BAL\obj\Release\BAL.csprojResolveAssemblyReference.cache
+E:\MyProject\Forms\BAL\obj\Release\BAL.dll
+E:\MyProject\Forms\BAL\obj\Release\BAL.pdb
+D:\Hemanth\Forms\Forms\BAL\bin\Release\BAL.dll
+D:\Hemanth\Forms\Forms\BAL\bin\Release\BAL.pdb
+D:\Hemanth\Forms\Forms\BAL\bin\Release\DAL.dll
+D:\Hemanth\Forms\Forms\BAL\bin\Release\DOL.dll
+D:\Hemanth\Forms\Forms\BAL\bin\Release\Microsoft.Owin.dll
+D:\Hemanth\Forms\Forms\BAL\bin\Release\Owin.dll
+D:\Hemanth\Forms\Forms\BAL\bin\Release\DAL.pdb
+D:\Hemanth\Forms\Forms\BAL\bin\Release\DOL.pdb
+D:\Hemanth\Forms\Forms\BAL\bin\Release\Microsoft.Owin.xml
+D:\Hemanth\Forms\Forms\BAL\obj\Release\BAL.csprojResolveAssemblyReference.cache
+D:\Hemanth\Forms\Forms\BAL\obj\Release\BAL.dll
+D:\Hemanth\Forms\Forms\BAL\obj\Release\BAL.pdb
+D:\New Hemanth\Forms\Forms\BAL\bin\Release\BAL.dll
+D:\New Hemanth\Forms\Forms\BAL\bin\Release\BAL.pdb
+D:\New Hemanth\Forms\Forms\BAL\bin\Release\DAL.dll
+D:\New Hemanth\Forms\Forms\BAL\bin\Release\DOL.dll
+D:\New Hemanth\Forms\Forms\BAL\bin\Release\Microsoft.Owin.dll
+D:\New Hemanth\Forms\Forms\BAL\bin\Release\Owin.dll
+D:\New Hemanth\Forms\Forms\BAL\bin\Release\DAL.pdb
+D:\New Hemanth\Forms\Forms\BAL\bin\Release\DOL.pdb
+D:\New Hemanth\Forms\Forms\BAL\bin\Release\Microsoft.Owin.xml
+D:\New Hemanth\Forms\Forms\BAL\obj\Release\BAL.csprojResolveAssemblyReference.cache
+D:\New Hemanth\Forms\Forms\BAL\obj\Release\BAL.dll
+D:\New Hemanth\Forms\Forms\BAL\obj\Release\BAL.pdb
+D:\New Manoj\Forms\BAL\bin\Release\BAL.dll
+D:\New Manoj\Forms\BAL\bin\Release\BAL.pdb
+D:\New Manoj\Forms\BAL\bin\Release\DAL.dll
+D:\New Manoj\Forms\BAL\bin\Release\DOL.dll
+D:\New Manoj\Forms\BAL\bin\Release\Microsoft.Owin.dll
+D:\New Manoj\Forms\BAL\bin\Release\Owin.dll
+D:\New Manoj\Forms\BAL\bin\Release\DAL.pdb
+D:\New Manoj\Forms\BAL\bin\Release\DOL.pdb
+D:\New Manoj\Forms\BAL\bin\Release\Microsoft.Owin.xml
+D:\New Manoj\Forms\BAL\obj\Release\BAL.csprojResolveAssemblyReference.cache
+D:\New Manoj\Forms\BAL\obj\Release\BAL.dll
+D:\New Manoj\Forms\BAL\obj\Release\BAL.pdb
+D:\New Forms\Forms\BAL\bin\Release\BAL.dll
+D:\New Forms\Forms\BAL\bin\Release\BAL.pdb
+D:\New Forms\Forms\BAL\bin\Release\DAL.dll
+D:\New Forms\Forms\BAL\bin\Release\DOL.dll
+D:\New Forms\Forms\BAL\bin\Release\Microsoft.Owin.dll
+D:\New Forms\Forms\BAL\bin\Release\Owin.dll
+D:\New Forms\Forms\BAL\bin\Release\DAL.pdb
+D:\New Forms\Forms\BAL\bin\Release\DOL.pdb
+D:\New Forms\Forms\BAL\bin\Release\Microsoft.Owin.xml
+D:\New Forms\Forms\BAL\obj\Release\BAL.csprojResolveAssemblyReference.cache
+D:\New Forms\Forms\BAL\obj\Release\BAL.dll
+D:\New Forms\Forms\BAL\obj\Release\BAL.pdb

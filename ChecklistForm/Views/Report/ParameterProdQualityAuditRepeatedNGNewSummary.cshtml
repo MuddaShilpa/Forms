@@ -1,0 +1,452 @@
+﻿@model ChecklistForm.Models.ParameterProdQualityAuditModelView
+
+@{
+    ViewBag.Title = "ParameterProdQualityAuditRepeatedNGNewSummary";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    #example1_wrapper {
+        overflow: auto;
+    }
+
+    /*.table-container {
+        max-height: 500px;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        width: 50%;
+    }
+
+    .table {
+        width: 80%;
+        border-collapse: collapse;
+    }*/
+
+    .table-container {
+        max-height: 500px; /* Keeps vertical scroll */
+        overflow-y: auto; /* Enables vertical scrolling */
+        overflow-x: auto; /* Enables horizontal scrolling */
+        border: 1px solid #ccc;
+        width: 50%; /* Your preferred width */
+        margin: 0 auto; /* ✅ Centers the container */
+        display: flex;
+        justify-content: center; /* ✅ Centers table inside container */
+        white-space: nowrap; /* Prevents text wrapping for horizontal scroll */
+    }
+
+    .table {
+        width: 80%; /* Your preferred table width */
+        border-collapse: collapse;
+        margin: 0 auto; /* ✅ Centers the table itself */
+        text-align: left;
+    }
+
+
+        .table thead th {
+            position: sticky;
+            top: 0;
+            background-color: #f9f9f9; /* Optional: Background color */
+            z-index: 10; /* Keeps the header on top */
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .table tbody td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+
+    #datepicker {
+        position: relative;
+        top: 100%;
+        left: 0;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        padding: 5px;
+        z-index: 1000;
+    }
+
+    #datepicker {
+        position: relative;
+        top: 100%;
+        left: 0;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        padding: 5px;
+        z-index: 1000;
+    }
+
+    #datepicker1 {
+        position: relative;
+        top: 100%;
+        left: 0;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        padding: 5px;
+        z-index: 1000;
+    }
+</style>
+@using (Html.BeginForm("ParameterProdQualityAuditRepeatedNGNewSummary", "Report"))
+{
+    @Html.AntiForgeryToken()
+    <div class="box box-solid box-default">
+        <div class="box-header">
+            <h3 class="box-title">A246C Repeated NG audit points  Summary Report</h3>
+        </div>
+
+        @{
+    Html.RenderPartial("_ErrorMessage");
+        }
+        <div class="box-body">
+            <div class="box padding">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+
+                        <div class="form-group">
+                            <div class="row">
+
+                                @*<div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                        @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--select Line--", new { @class = "form-control", required = "required" })
+
+
+                                    </div>
+
+                                    <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                        @Html.DropDownListFor(model => model.ShiftId, new SelectList(Model.Shifts, "shiftId", "ShiftName", 0), "--select Shift--", new { @class = "form-control", required = "required" })
+
+
+                                    </div>*@
+                                @*<div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        @Html.DropDownListFor(model => model.BatchId, new SelectList(Model.Batches, "BatchId", "BatchName", 0), "--select Batch--", new { @class = "form-control", onchange = "ddlZoneByBatchReport();", required = "required" })
+
+
+                                    </div>*@
+                                <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                    <label>From date</label>
+                                    @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control", @Id = "datepicker", required = "required" })
+
+
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                    <label>To date</label>
+                                    @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control", @Id = "datepicker1", required = "required" })
+
+
+                                </div>
+
+                                @*<div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        @Html.DropDownListFor(model => model.ProjectId, new SelectList(Model.Projects, "ProjectId", "ProjectName", 0), "--select Project--", new { @class = "form-control", onchange = "ddlBatchByProjectReport();", required = "required" })
+
+
+                                    </div>*@
+
+
+                                @*<div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        @Html.DropDownListFor(model => model.ZoneId, new SelectList(Model.Zones, "ZoneId", "ZoneName", 0), "--select Zone--", new { @class = "form-control", onchange = "ddlProdModuleByProjectReport();ddlProductionLineLeaderByBatchReport();", required = "required" })
+
+
+                                    </div>
+                                    <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        @Html.DropDownListFor(model => model.ModuleId, new SelectList(Model.ProdModules, "ModuleId", "Module", 0), "--select Station--", new { @class = "form-control", required = "required" })
+
+
+                                    </div>
+                                    <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        @Html.DropDownListFor(model => model.ProdId, new SelectList(Model.ProductionLineLeaders, "ProdId", "LineLeader", 0), "--select Production Line Leader--", new { @class = "form-control", required = "required" })
+
+
+                                    </div>*@
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12">
+
+                                    <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box padding">
+                <div class="row table-container">
+                    <table class="table table-bordered table-hover" role="grid" aria-describedby="example3_info" id="QuastionTable">
+                        <thead>
+                            <tr role="row">
+
+
+                                @*<th>
+                                        Project
+                                    </th>
+                                    <th>
+                                        Line
+                                    </th>*@
+                                <th style="text-align:center; vertical-align: middle;">
+                                    S.No
+                                </th>
+                                <th>
+                                    Batch
+                                </th>
+                                <th style="text-align:center; vertical-align: middle;">
+                                    Total Repeated NGCount
+                                </th>
+                                <th style="text-align:center; vertical-align: middle;">
+                                    Details
+                                </th>
+                                @*<th>
+                                        Station
+                                    </th>
+                                    <th>
+                                        Activity Description
+                                    </th>
+                                    <th>
+                                        Status
+                                    </th>*@
+                                @*<th>
+                                        Remarks
+                                    </th>*@
+
+                                @*<th>
+                                        Line Leader
+                                    </th>
+
+                                    <th>
+                                        Audit By
+                                    </th>
+                                    <th>
+                                        Root Cause
+                                    </th>
+                                    <th>
+                                        Corrective Action
+                                    </th>
+                                    <th>
+                                        Upload
+                                    </th>*@
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @*@{
+                                int row = 1;
+                                int TotalCount = 0;
+                                decimal SumTotal = 0;*@
+                            @*//int row1 = 1;
+                                //int TCount1 = 0;
+
+                                //int row2 = 1;
+                                //int TCount2 = 0;
+
+                                //int row3 = 1;
+                                //int TCount3 = 0;*@
+
+                            @*}*@
+
+                            @{
+                             int sno = 1; // initialize serial number
+                            }
+                            @foreach (System.Data.DataRow item in Model.dtReports.Rows)
+                            {
+                                <tr>
+                                    @{
+                                //TotalCount = (Int32)@item["TotalCount"];
+                                //TCount1 = (Int32)@item["TCount1"];
+                                //TCount2 = (Int32)@item["TCount2"];
+                                //TCount3 = (Int32)@item["TCount3"];
+                                    }
+
+                                    @*@if (row > (Int32)item["TotalCount"])
+                                        {
+                                            row = 1;
+                                        }*@
+
+                                    @*@if (row1 > (Int32)item["TCount1"])
+                                        {
+                                            row1 = 1;
+                                        }
+                                        @if (row2 > (Int32)item["TCount2"])
+                                        {
+                                            row2 = 1;
+                                        }
+                                        @if (row3 > (Int32)item["TCount3"])
+                                        {
+                                            row3 = 1;
+                                        }*@
+                                    @*@if (row == 1)
+                                        {
+
+
+
+
+                                            <td rowspan="@TotalCount">
+                                                @item["Module"].ToString()
+                                            </td>
+
+
+                                        }*@
+
+                                    @*<td>
+                                            @item["ProjectName"].ToString()
+                                        </td>
+
+                                        <td>
+                                            @item["LineName"].ToString()
+                                        </td>*@
+                                    <td style="text-align:center; vertical-align: middle;">
+                                        @sno.ToString()
+                                    </td>
+                                    <td>
+                                        @item["BatchName"].ToString()
+                                    </td>
+
+                                    <td style="text-align:center; vertical-align: middle;">
+                                        @item["TotalRepeatedNGCount"].ToString()
+                                    </td>
+                                    <td class="project-actions text-center align-middle">
+                                        @*@if (bool.Parse(Session["IsAdmin"].ToString()))
+            {*@
+                                        <a class="btn btn-info btn-sm" href="@Url.Action("ParameterProdQualityAuditRepetedNGCheckList",
+                                                new {
+                                                    BatchId = item["BatchId"].ToString(),
+                                                    FromDate = Model.FromDate,
+                                                    ToDate = Model.ToDate,
+                                                })">
+                                            <i class="fas fa-pencil-alt"></i>
+                                            Details
+                                        </a>
+                                        @*}*@
+                                    </td>
+                                    @*<td>
+                                            @item["Module"].ToString()
+                                        </td>
+
+                                        <td>
+                                            @item["Points"].ToString()
+                                        </td>
+
+                                        <td>
+                                            @item["Status"].ToString()
+                                        </td>
+
+                                        <td>
+                                            @item["LineLeader"].ToString()
+                                        </td>
+                                        <td>
+                                            @item["Auditor"].ToString()
+                                        </td>
+                                        <td>
+                                            @item["RootCause"].ToString()
+                                        </td>
+                                        <td>
+                                            @item["CorrectiveAction"].ToString()
+                                        </td>*@
+
+                                    @*<td>
+                                            <input type="text" class="form-control" name="result" id="@item["LimitId"].ToString()" />
+                                        </td>*@
+
+                                    @*@if (row == TotalCount)
+                                        {
+                                            row = 1;
+                                        }
+                                        else
+                                        {
+                                            row += 1;
+                                        }*@
+
+                                    @*@if (row1 == TCount1)
+                                        {
+                                            row1 = 1;
+                                        }
+                                        else
+                                        {
+                                            row1 += 1;
+                                        }
+
+                                        @if (row2 == TCount2)
+                                        {
+                                            row2 = 1;
+                                        }
+                                        else
+                                        {
+                                            row2 += 1;
+                                        }
+
+                                        @if (row3 == TCount3)
+                                        {
+                                            row3 = 1;
+                                        }
+                                        else
+                                        {
+                                            row3 += 1;
+                                        }*@
+                                </tr>
+                                sno++; // increment after each row
+                                //SumTotal = SumTotal + Convert.ToDecimal(@item["total"]);
+
+                            }
+                            @*@if (Model.dtReports.Rows.Count > 0)
+                                {
+                                    <tr>
+
+                                        <th>
+
+                                        </th>
+                                        <td></td>
+                                        <th>
+
+                                        </th>
+                                        <td></td>
+                                        <th style="display:none">
+
+                                        </th>
+                                        <td></td>
+
+
+                                        <td></td>
+                                        <th>
+
+                                        </th>
+                                        <td style="font-weight: bold;">
+                                            Total:
+                                            @SumTotal.ToString()
+                                        </td>
+                                    </tr>
+                                }*@
+
+                        </tbody>
+                        <tfoot>
+
+                        </tfoot>
+
+                    </table>
+
+
+
+
+
+
+                </div>
+                @*<div class="row padding">
+                    <div class="col-md-6 text-right">
+                        <button type="submit" class="btn btn-primary" name="Command" value="ALL" id="btnSubmitSalary">
+                            <i class="fa fa-download"></i> Export File
+                        </button>
+                    </div>
+                </div>*@
+            </div>
+
+
+
+
+        </div>
+    </div>
+}
+
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />

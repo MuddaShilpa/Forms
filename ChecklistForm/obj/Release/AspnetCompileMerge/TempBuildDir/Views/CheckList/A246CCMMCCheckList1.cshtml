@@ -1,0 +1,1155 @@
+﻿@model ChecklistForm.Models.A246CCMMC1CheckListModelView
+@{
+    ViewBag.Title = "A246CCMMCCheckList1";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    Html.RenderPartial("_ErrorMessage");
+}
+<style>
+    .padding {
+        padding: 10px;
+    }
+</style>
+@using (Html.BeginForm("A246CCMMCCheckList1", "CheckList", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+{
+    <div class="box box-solid box-default">
+        <div class="box-header">
+
+            <h3 class="box-title"> A246CCMMC CheckList</h3>
+        </div><!-- /.box-header -->
+        <div class="box-body">
+
+            <div class="box padding">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+
+                        <div class="form-group">
+                            <div class="row">
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--select Line--", new { @class = "form-control", required = "required" })
+
+
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.DropDownListFor(model => model.ProjectId, new SelectList(Model.Projects, "ProjectId", "ProjectName", 0), "--select Project--", new { @class = "form-control", onchange = "ddlModelNoByProject()", required = "required" })
+
+
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.DropDownListFor(model => model.ModelId, new SelectList(Model.ModelNos, "ModelId", "Model", 0), "--Select Model--", new { @class = "form-control", onchange = "ddlGetPartNoByModel()", required = "required" })
+
+                                    <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.DropDownListFor(model => model.PartId, new SelectList(Model.PartNos, "PartId", "Part", 0), "--Select Part--", new { @class = "form-control", required = "required" })
+
+                                    <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.DropDownListFor(model => model.MachineId, new SelectList(Model.Machines, "MachineId", "Machine", 0), "--Select Machine--", new { @class = "form-control", required = "required" })
+
+                                    <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.TextBoxFor(x => x.ProdLineLeader, new { placeholder = "Production LineLeader", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.TextBoxFor(x => x.CheckedBy, new { placeholder = "CheckedBy", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.TextBoxFor(x => x.ApprovedBy, new { placeholder = "ApprovedBy", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+                                @*<div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        @Html.TextBoxFor(x => x.ModelNo, new { placeholder = "Model Number", @class = "form-control", autocomplete = "off", @required = true })
+                                    </div>*@
+
+                                <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12">
+
+                                    <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box padding">
+                <div class="row">
+                    <table class="table table-bordered table-hover" role="grid" aria-describedby="example3_info" id="QuastionTable">
+                        <thead>
+                            <tr role="row">
+
+                                <th style="display:none">
+                                    SectionId
+                                </th>
+                                <th>
+                                    Work Station
+                                </th>
+                                <th>
+                                    Inspection Project
+                                </th>
+                                <th>
+                                    InspectionSpecifications
+                                </th>
+                                <th>
+                                    Frequency
+                                </th>
+                                <th>
+                                    section
+                                </th>
+                                <th>
+                                    Value1
+                                </th>
+                                <th>
+                                    Value2
+                                </th>
+                                <th>
+                                    Value3
+                                </th>
+                                <th>
+                                    Value4
+                                </th>
+                                <th>
+                                    Value5
+                                </th>
+                                <th>
+                                    @*InspectionResults
+                                </th>*@
+                                <th>
+                                    Save
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @*@{
+                                int row = 1;
+                                int TotalCount = 0;
+                                                        }*@
+                            @foreach (System.Data.DataRow item in Model.dtChecklist.Rows)
+                            {
+                                <tr>
+                                    <td style="display:none">
+                                        @item["SectionId"].ToString()
+                                    </td>
+                                    @*@{
+                                        TotalCount = (Int32)@item["TotalCount"];
+                                            }
+
+                                            @if (row > (Int32)item["TotalCount"])
+                                            {
+                                                row = 1;
+
+
+                                            }*@
+
+                                    @*@if (row == 1)
+                                        {
+
+
+                                            <td rowspan="@TotalCount">
+
+                                                @item["WorkStation"].ToString()
+                                            </td>
+                                            <td rowspan="@TotalCount">
+
+                                                @item["InspectionProject"].ToString()
+                                            </td>
+                                            <td rowspan="@TotalCount">
+
+                                                @item["InspectionSpecifications"].ToString()
+                                            </td>
+                                            <td rowspan="@TotalCount">
+
+                                                @item["Frequency"].ToString()
+                                            </td>
+                                        }*@
+
+                                    <td>
+
+                                        @item["WorkStation"].ToString()
+                                    </td>
+                                    <td>
+
+                                        @item["InspectionProject"].ToString()
+                                    </td>
+                                    <td>
+
+                                        @item["InspectionSpecifications"].ToString()
+                                    </td>
+                                    <td>
+
+                                        @item["Frequency"].ToString()
+                                    </td>
+
+                                    <td>
+                                        @item["Section"].ToString()
+
+                                    </td>
+
+                                    <td>
+                                        <input type="text" class="form-control" name="Value1" id="@item["SectionId"].ToString()" />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" name="Value2" id="@item["SectionId"].ToString()" />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" name="Value3" id="@item["SectionId"].ToString()" />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" name="Value4" id="@item["SectionId"].ToString()" />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" name="Value5" id="@item["SectionId"].ToString()" />
+                                    </td>
+                                    @*<td>
+                                        <input type="text" class="form-control" name="InspectionResults" id="@item["SectionId"].ToString()" />
+                                    </td>*@
+                                    <td>
+                                        <button type="button" name="Command" id="btnSave" onclick="Save()" value="SUMBIT" class="btn btn-primary btn-flat">Save</button>
+                                    </td>
+
+                                    @*@if (row == TotalCount)
+                                        {
+                                            row = 1;
+                                        }
+                                        else
+                                        {
+                                            row += 1;
+                                        }*@
+                                </tr>
+
+
+
+                            }
+
+
+                        </tbody>
+                        <tfoot>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+                <div class="row padding">
+                    <div class="col-xs-10 right">
+
+                        <button type="button" name="Command" id="btnSave" onclick="Save()" value="SUMBIT" class="btn btn-primary btn-flat">Submit</button>
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@*<div id="dialog-upload" title="Upload Attachments" style="display:none;" class="form-control">
+        <h4 id="CheckListIteam" class="alert-success"></h4>
+        <div class="col-xs-12 row">
+            <div class="col-xs-4">
+                File Upload :
+            </div>
+            <div class="col-xs-8">
+                <input class="form-control" type="file" id="FileUpload1" />
+                <input class="btn btn-success" type="button" style="margin:5px;" id="btnUpload" onclick="uploadFile()" value="Upload" />
+                <label style="color:green" id="lblUploadStatus">Succesfully Uploaded</label>
+            </div>
+        </div>
+        <div class="col-xs-12 row">
+            <input type="hidden" id="hdnDocId" />
+
+        </div>
+    </div>*@
+
+
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+
+
+
+@*<script>
+    function Save() {
+        //  var table = $("#QuastionTable");
+        var CheckListResult = [];
+        var fills = [];
+        var i = 0;
+        var J = 0;
+        var k = 0;
+        debugger;
+
+
+
+        var table = $("table tbody");
+        var formData = new FormData();
+        var LineId = $("#LineId").val();
+        var ProjectId = $("#ProjectId").val();
+        var ProdLineLeader = $("#ProdLineLeader").val();
+        var CheckedBy = $("#CheckedBy").val();
+        var ApprovedBy = $("#ApprovedBy").val();
+        var ModelId = $("#ModelId").val();
+        var PartId = $("#PartId").val();
+        if (LineId != 0 && ProjectId != 0 && ProdLineLeader != "" && CheckedBy != "" && ApprovedBy != "" && ModelId != "" && PartId != "") {
+
+            table.find('tr').each(function (i) {
+                var $tds = $(this).find('td'),
+                    checkItemObservation = $tds.eq(10).find('input').val()
+                if (typeof checkItemObservation != "undefined") {
+                    var SectionId = $tds.eq(0).text().trim();
+                    var Value1 = $tds.eq(6).find('input').val();
+                    var Value2 = $tds.eq(7).find('input').val();
+                    var Value3 = $tds.eq(8).find('input').val();
+                    var Value4 = $tds.eq(9).find('input').val();
+                    var Value5 = $tds.eq(10).find('input').val();
+                    //var InspectionResults = $tds.eq(11).find('input').val();
+
+                    if (Value1 != "") {
+                        if (!$.isNumeric(Value1)) {
+                            $tds.eq(6).find('input').val("");
+                            $('#' + SectionId).css("border", '1px solid red');
+                        } else {
+                            $('#' + SectionId).css("border", '1px solid green');
+                        }
+                    }
+
+                    if (Value2 != "") {
+                        if (!$.isNumeric(Value2)) {
+                            $tds.eq(7).find('input').val("");
+                            $('#' + SectionId).css("border", '1px solid red');
+                        } else {
+                            $('#' + SectionId).css("border", '1px solid green');
+                        }
+                    }
+
+                    if (Value3 != "") {
+                        if (!$.isNumeric(Value3)) {
+                            $tds.eq(8).find('input').val("");
+                            $('#' + SectionId).css("border", '1px solid red');
+                        } else {
+                            $('#' + SectionId).css("border", '1px solid green');
+                        }
+                    }
+
+                    if (Value4 != "") {
+                        if (!$.isNumeric(Value4)) {
+                            $tds.eq(9).find('input').val("");
+                            $('#' + SectionId).css("border", '1px solid red');
+                        } else {
+                            $('#' + SectionId).css("border", '1px solid green');
+                        }
+                    }
+
+                    if (Value5 != "") {
+                        if (!$.isNumeric(Value5)) {
+                            $tds.eq(10).find('input').val("");
+                            $('#' + SectionId).css("border", '1px solid red');
+                        } else {
+                            $('#' + SectionId).css("border", '1px solid green');
+                        }
+                    }
+
+                    //if (InspectionResults != "") {
+                    //    if (InspectionResults == "") {
+                    //        $tds.eq(11).find('input').val("");
+                    //        $('#' + SectionId).css("border", '1px solid red');
+                    //    } else {
+                    //        $('#' + SectionId).css("border", '1px solid green');
+                    //    }
+                    //}
+
+
+                }
+                //else {
+                //    var ParameterId = $tds.eq(0).text().trim();
+                //    var LimitedId = $tds.eq(1).text().trim();
+
+                //    var Actual = $tds.eq(5).find('input').val();
+                //    if (Actual != "") {
+                //        if (!$.isNumeric(Actual)) {
+                //            $tds.eq(5).find('input').val("");
+                //            $('#' + ParameterId).css("border", '1px solid red');
+                //        } else {
+                //            $('#' + ParameterId).css("border", '1px solid green');
+                //        }
+                //    }
+
+
+
+                //}
+
+
+
+
+
+                if (( $.isNumeric(Value1) == true && $.isNumeric(Value2) == true && $.isNumeric(Value3) == true) && $.isNumeric(Value4) == true && $.isNumeric(Value5) == true && SectionId != 0) {
+                    CheckListResult[J] = {
+                        'SectionId': SectionId, 'Value1': Value1, 'Value2': Value2, 'Value3': Value3, 'Value4': Value4, 'Value5': Value5
+                    };
+                    J++;
+                }
+                i++;
+            });
+            var reqListObj = new Object();
+            reqListObj.A246CCMMC1CheckListResults = CheckListResult;
+            reqListObj.LineId = LineId;
+            reqListObj.ProjectId = ProjectId;
+            reqListObj.ProdLineLeader = ProdLineLeader;
+            reqListObj.CheckedBy = CheckedBy;
+            reqListObj.ApprovedBy = ApprovedBy;
+            reqListObj.ModelId = ModelId;
+            reqListObj.PartId = PartId;
+            if (CheckListResult.length > 0) {
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "/CheckList/SaveA246CCMMCCheckList1",
+                    data: JSON.stringify(reqListObj),
+                    success: function (data) {
+                         window.location.reload();
+                       // $("#btnSave").click();
+                    },
+                    error: function () {
+                        // alert('error');
+                    }
+
+                })
+            }
+            else {
+                alert("Alteast one Part needed for Creating TO Request");
+            }
+        } else {
+            alert("Please Select LineId");
+        }
+    }
+
+    //$(document).ready(function () {
+    //    debugger;
+
+    //        var LineId = $("#LineId").val();
+
+    //        if (LineId != 0)
+    //        $("#btnSearch").click();
+
+    //});
+
+</script>*@
+
+<script>
+    function Save() {
+        var CheckListResult = [];
+        var table = $("table tbody");
+        var LineId = $("#LineId").val();
+        var ProjectId = $("#ProjectId").val();
+        var ProdLineLeader = $("#ProdLineLeader").val();
+        var CheckedBy = $("#CheckedBy").val();
+        var ApprovedBy = $("#ApprovedBy").val();
+        var ModelId = $("#ModelId").val();
+        var PartId = $("#PartId").val();
+
+        // --- Validate header fields ---
+        if (LineId == 0 || ProjectId == 0 || ProdLineLeader == "" || CheckedBy == "" || ApprovedBy == "" || ModelId == "" || PartId == "") {
+            alert("Please select all required fields before saving.");
+            return;
+        }
+
+        // --- Loop through each table row ---
+        table.find("tr").each(function () {
+            var $tds = $(this).find("td");
+            if ($tds.length === 0) return; // skip empty rows
+
+            var SectionId = $.trim($tds.eq(0).text());
+            var Value1 = $.trim($tds.eq(6).find("input").val());
+            var Value2 = $.trim($tds.eq(7).find("input").val());
+            var Value3 = $.trim($tds.eq(8).find("input").val());
+            var Value4 = $.trim($tds.eq(9).find("input").val());
+            var Value5 = $.trim($tds.eq(10).find("input").val());
+
+            // --- Skip completely blank rows ---
+            if (Value1 === "" && Value2 === "" && Value3 === "" && Value4 === "" && Value5 === "") return;
+
+            var valid = true;
+
+            // --- Validation: All 5 must be entered and numeric ---
+            [$tds.eq(6), $tds.eq(7), $tds.eq(8), $tds.eq(9), $tds.eq(10)].forEach(function ($td) {
+                var val = $.trim($td.find("input").val());
+                if (val === "" || !$.isNumeric(val)) {
+                    $td.find("input").css("border", "2px solid red");
+                    valid = false;
+                } else {
+                    $td.find("input").css("border", "2px solid green");
+                }
+            });
+
+            // --- Only push completely valid rows ---
+            if (valid) {
+                CheckListResult.push({
+                    SectionId: SectionId,
+                    Value1: Value1,
+                    Value2: Value2,
+                    Value3: Value3,
+                    Value4: Value4,
+                    Value5: Value5
+                });
+            }
+        });
+
+        // --- Validate before saving ---
+        if (CheckListResult.length === 0) {
+            alert("Please enter all five numeric values for at least one section before saving.");
+            return;
+        }
+
+        // --- Prepare data object ---
+        var reqListObj = {
+            A246CCMMC1CheckListResults: CheckListResult,
+            LineId: LineId,
+            ProjectId: ProjectId,
+            ProdLineLeader: ProdLineLeader,
+            CheckedBy: CheckedBy,
+            ApprovedBy: ApprovedBy,
+            ModelId: ModelId,
+            PartId: PartId
+        };
+
+        // --- Save via AJAX ---
+        $.ajax({
+            type: "POST",
+            url: "/CheckList/SaveA246CCMMCCheckList1",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(reqListObj),
+            success: function (data) {
+                alert("Checklist saved successfully!");
+                window.location.reload();
+            },
+            error: function (xhr) {
+                console.error("Save failed:", xhr.responseText);
+                alert("Error while saving checklist.");
+            }
+        });
+    }
+</script>
+
+
+@*<script>
+    function Save() {
+        var CheckListResult = [];
+        var tableRows = $("table tbody tr");
+
+        var LineId = $("#LineId").val();
+        var ProjectId = $("#ProjectId").val();
+        var ProdLineLeader = $("#ProdLineLeader").val();
+        var CheckedBy = $("#CheckedBy").val();
+        var ApprovedBy = $("#ApprovedBy").val();
+        var ModelId = $("#ModelId").val();
+        var PartId = $("#PartId").val();
+        var MachineId = $("#MachineId").val();
+
+        if (LineId == "0" || ProjectId == "0" || ProdLineLeader == "" || CheckedBy == "" || ApprovedBy == "" || ModelId == "" || PartId == "") {
+            alert("Please fill all required header fields.");
+            return;
+        }
+
+        var ngDetected = false;
+
+        // First reset all row styles to avoid previous highlights
+        tableRows.css
+            ({
+                "border": "",
+                "background-color": ""
+            });
+
+        tableRows.each(function () {
+            var $tr = $(this);
+            var $tds = $tr.find('td');
+            var SectionId = $.trim($tds.eq(0).text());
+            var InspectionId = $.trim($tds.eq(1).text());
+
+            var values = [];
+            for (var idx = 6; idx <= 10; idx++) {
+                values.push($.trim($tds.eq(idx).find('input').val()));
+            }
+
+            // Skip completely empty row (all Value1 to Value5 are empty)
+            var isRowEntered = false;
+            for (var k = 0; k < values.length; k++) {
+                if (values[k] !== "") {
+                    isRowEntered = true;
+                    break;
+                }
+            }
+            if (!isRowEntered) {
+                return true; // Skip this row entirely
+            }
+
+            var allNumeric = true;
+            for (var i = 0; i < values.length; i++) {
+                if (values[i] === "" || isNaN(values[i])) {
+                    allNumeric = false;
+                    break;
+                }
+            }
+
+            if (!allNumeric) {
+                // Enhanced highlighting for NG rows
+                $tr.css({
+                    "border": "2px solid red",
+                    "background-color": "#ffebee"
+                });
+                ngDetected = true;
+                CheckListResult.push({
+                    SectionId: SectionId,
+                    InspectionId: InspectionId,
+                    Value1: values[0],
+                    Value2: values[1],
+                    Value3: values[2],
+                    Value4: values[3],
+                    Value5: values[4]
+                });
+                return true;
+            }
+
+            var specResult = null;
+            $.ajax({
+                type: "GET",
+                url: "/CheckList/GetFromByA246CCMMC1DataForValidation",
+                data: { ProjectId: ProjectId, LineId: LineId, MachineId: MachineId, SectionId: SectionId },
+                dataType: "json",
+                async: false,
+                success: function (spec) {
+                    specResult = spec;
+                },
+                error: function () {
+                    alert("Failed to get spec range for SectionId " + SectionId);
+                }
+            });
+
+            if (specResult === null || isNaN(specResult.StartSpec) || isNaN(specResult.EndSpec)) {
+                // Enhanced highlighting for NG rows
+                $tr.css({
+                    "border": "2px solid red",
+                    "background-color": "#ffebee"
+                });
+                ngDetected = true;
+                CheckListResult.push({
+                    SectionId: SectionId,
+                    InspectionId: InspectionId,
+                    Value1: values[0],
+                    Value2: values[1],
+                    Value3: values[2],
+                    Value4: values[3],
+                    Value5: values[4]
+                });
+                return true;
+            }
+
+            var StartSpec = parseFloat(specResult.StartSpec);
+            var EndSpec = parseFloat(specResult.EndSpec);
+
+            var allInSpec = true;
+            for (var j = 0; j < values.length; j++) {
+                var numVal = parseFloat(values[j]);
+                if (numVal < StartSpec || numVal > EndSpec) {
+                    allInSpec = false;
+                    break;
+                }
+            }
+
+            if (!allInSpec) {
+                // Enhanced highlighting for NG rows
+                ngDetected = true;
+                $tr.css({
+                    "border": "2px solid red",
+                    "background-color": "#ffebee"
+                });
+            } else {
+                // Visual indication for good rows
+                $tr.css({
+                    "border": "2px solid green",
+                    "background-color": "#e8f5e9"
+                });
+            }
+
+            // Include only rows where some data is entered
+            CheckListResult.push({
+                SectionId: SectionId,
+                InspectionId: InspectionId,
+                Value1: values[0],
+                Value2: values[1],
+                Value3: values[2],
+                Value4: values[3],
+                Value5: values[4]
+            });
+        });
+
+        if (CheckListResult.length === 0) {
+            alert("No entered data to save.");
+            return;
+        }
+
+        if (ngDetected) {
+            alert("NG values detected in some entered rows.");
+
+            var proceed = confirm("Do you want to proceed and save ALL entered rows (including NG)?");
+            if (!proceed) {
+                alert("Save operation cancelled by user.");
+                return;
+            }
+        }
+
+        var reqListObj =
+            {
+                A246CCMMC1CheckListResults: CheckListResult,
+                LineId: LineId,
+                ProjectId: ProjectId,
+                ProdLineLeader: ProdLineLeader,
+                CheckedBy: CheckedBy,
+                ApprovedBy: ApprovedBy,
+                ModelId: ModelId,
+                PartId: PartId
+            };
+
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: "/CheckList/SaveA246CCMMCCheckList1",
+            data: JSON.stringify(reqListObj),
+            success: function () {
+                alert("Checklist saved successfully.");
+                window.location.reload();
+            },
+            error: function () {
+                alert("An error occurred while saving.");
+            }
+        });
+    }
+</script>*@
+
+@*<script>
+    function Save() {
+        var CheckListResult = [];
+        var tableRows = $("table tbody tr");
+
+        var LineId = $("#LineId").val();
+        var ProjectId = $("#ProjectId").val();
+        var ProdLineLeader = $("#ProdLineLeader").val();
+        var CheckedBy = $("#CheckedBy").val();
+        var ApprovedBy = $("#ApprovedBy").val();
+        var ModelId = $("#ModelId").val();
+        var PartId = $("#PartId").val();
+        var MachineId = $("#MachineId").val();
+
+        if (LineId == "0" || ProjectId == "0" || ProdLineLeader == "" || CheckedBy == "" || ApprovedBy == "" || ModelId == "" || PartId == "") {
+            alert("Please fill all required header fields.");
+            return;
+        }
+
+        var ngDetected = false;
+        var hasEnteredData = false;
+
+        // Reset styles
+        tableRows.css({ "border": "", "background-color": "" });
+        tableRows.find('td').slice(6, 11).css({ "background-color": "", "font-weight": "", "color": "" });
+
+        // Collect only rows that have data
+        var rowsToProcess = [];
+
+        tableRows.each(function () {
+            var $tr = $(this);
+            var $tds = $tr.find('td');
+            var SectionId = $.trim($tds.eq(0).text());
+            var InspectionId = $.trim($tds.eq(1).text());
+            var values = [];
+            var hasData = false;
+
+            for (var idx = 6; idx <= 10; idx++) {
+                var inputVal = $.trim($tds.eq(idx).find('input').val());
+                values.push(inputVal);
+                if (inputVal !== "") hasData = true;
+            }
+
+            if (hasData) {
+                rowsToProcess.push({
+                    $tr: $tr,
+                    $tds: $tds,
+                    SectionId: SectionId,
+                    InspectionId: InspectionId,
+                    values: values
+                });
+                hasEnteredData = true;
+            }
+        });
+
+        if (!hasEnteredData) {
+            alert("No entered data to save.");
+            return;
+        }
+
+        // Process each row sequentially
+        var processedCount = 0;
+
+        function processNextRow() {
+            if (processedCount >= rowsToProcess.length) {
+                // All validations done → proceed to save
+                finalizeSave();
+                return;
+            }
+
+            var rowData = rowsToProcess[processedCount];
+            var $tr = rowData.$tr;
+            var $tds = rowData.$tds;
+            var SectionId = rowData.SectionId;
+            var InspectionId = rowData.InspectionId;
+            var values = rowData.values;
+
+            console.log("=== VALIDATING ROW " + (processedCount + 1) + " ===");
+            console.log("SectionId:", SectionId);
+            console.log("Values:", values);
+
+            // Step 1: Check numeric validity
+            var hasNonNumeric = false;
+            for (var i = 0; i < values.length; i++) {
+                if (values[i] !== "" && isNaN(values[i])) {
+                    hasNonNumeric = true;
+                    break;
+                }
+            }
+
+            if (hasNonNumeric) {
+                console.log("ROW RESULT: NG - Non-numeric values");
+                $tr.css({ "border": "2px solid red", "background-color": "#ffebee" });
+                ngDetected = true;
+                addToResults();
+                processedCount++;
+                processNextRow();
+                return;
+            }
+
+            // Step 2: Validate against spec range
+            $.ajax({
+                type: "GET",
+                url: "/CheckList/GetFromByA246CCMMC1DataForValidation",
+                data: {
+                    ProjectId: ProjectId,
+                    LineId: LineId,
+                    MachineId: MachineId,
+                    SectionId: SectionId,
+                    InspectionId: InspectionId
+                },
+                dataType: "json",
+                success: function (specResult) {
+                    var spec = specResult && specResult.length ? specResult[0] : specResult;
+                    var rowIsValid = true;
+
+                    if (!spec || spec.StartSpec == null || spec.EndSpec == null) {
+                        rowIsValid = false;
+                    } else {
+                        var StartSpec = parseFloat(spec.StartSpec);
+                        var EndSpec = parseFloat(spec.EndSpec);
+
+                        if (isNaN(StartSpec) || isNaN(EndSpec)) {
+                            rowIsValid = false;
+                        } else {
+                            for (var j = 0; j < values.length; j++) {
+                                if (values[j] !== "") {
+                                    var numVal = parseFloat(values[j]);
+                                    if (numVal < StartSpec || numVal > EndSpec) {
+                                        $tds.eq(6 + j).css({
+                                            "background-color": "#ffcdd2",
+                                            "font-weight": "bold",
+                                            "color": "#b71c1c"
+                                        });
+                                        rowIsValid = false;
+                                        ngDetected = true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (rowIsValid) {
+                        $tr.css({ "border": "2px solid green", "background-color": "#e8f5e9" });
+                    } else {
+                        $tr.css({ "border": "2px solid red", "background-color": "#ffebee" });
+                    }
+
+                    addToResults();
+                    processedCount++;
+                    processNextRow();
+                },
+                error: function (xhr, status, error) {
+                    console.error("Validation error for SectionId " + SectionId + ": " + error);
+                    $tr.css({ "border": "2px solid red", "background-color": "#ffebee" });
+                    ngDetected = true;
+                    addToResults();
+                    processedCount++;
+                    processNextRow();
+                }
+            });
+
+            // Push current row data to result
+            function addToResults() {
+                CheckListResult.push({
+                    SectionId: SectionId,
+                    InspectionId: InspectionId,
+                    Value1: values[0],
+                    Value2: values[1],
+                    Value3: values[2],
+                    Value4: values[3],
+                    Value5: values[4]
+                });
+            }
+        }
+
+        // Step 3: Save only after all validation complete
+        function finalizeSave() {
+            console.log("=== VALIDATION COMPLETE ===");
+            console.log("Total rows:", rowsToProcess.length);
+            console.log("NG detected:", ngDetected);
+
+            if (ngDetected) {
+                var proceed = confirm("Some values are out of spec (NG). Do you want to save all rows anyway?");
+                if (!proceed) {
+                    alert("Save cancelled. Please correct NG values and try again.");
+                    return;
+                }
+            }
+
+            // Proceed to save
+            var reqListObj = {
+                A246CCMMC1CheckListResults: CheckListResult,
+                LineId: LineId,
+                ProjectId: ProjectId,
+                ProdLineLeader: ProdLineLeader,
+                CheckedBy: CheckedBy,
+                ApprovedBy: ApprovedBy,
+                ModelId: ModelId,
+                PartId: PartId
+            };
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/CheckList/SaveA246CCMMCCheckList1",
+                data: JSON.stringify(reqListObj),
+                success: function () {
+                    alert("Checklist saved successfully.");
+                    window.location.reload();
+                },
+                error: function () {
+                    alert("An error occurred while saving.");
+                }
+            });
+        }
+
+        // Start validation chain
+        processNextRow();
+    }
+</script>*@
+
+
+@*<script>
+    function Save() {
+        var CheckListResult = [];
+        var tableRows = $("table tbody tr");
+
+        var LineId = $("#LineId").val();
+        var ProjectId = $("#ProjectId").val();
+        var ProdLineLeader = $("#ProdLineLeader").val();
+        var CheckedBy = $("#CheckedBy").val();
+        var ApprovedBy = $("#ApprovedBy").val();
+        var ModelId = $("#ModelId").val();
+        var PartId = $("#PartId").val();
+        var MachineId = $("#MachineId").val();
+
+        if (LineId == "0" || ProjectId == "0" || ProdLineLeader == "" || CheckedBy == "" || ApprovedBy == "" || ModelId == "" || PartId == "") {
+            alert("Please fill all required header fields.");
+            return;
+        }
+
+        var ngDetected = false;
+
+        // First reset all row styles to avoid previous highlights
+        tableRows.css
+            ({
+                "border": "",
+                "background-color": ""
+            });
+
+        tableRows.each(function () {
+            var $tr = $(this);
+            var $tds = $tr.find('td');
+            var SectionId = $.trim($tds.eq(0).text());
+            var InspectionId = $.trim($tds.eq(1).text());
+
+            var values = [];
+            for (var idx = 6; idx <= 10; idx++) {
+                values.push($.trim($tds.eq(idx).find('input').val()));
+            }
+
+            // Skip completely empty row (all Value1 to Value5 are empty)
+            var isRowEntered = false;
+            for (var k = 0; k < values.length; k++) {
+                if (values[k] !== "") {
+                    isRowEntered = true;
+                    break;
+                }
+            }
+            if (!isRowEntered) {
+                return true; // Skip this row entirely
+            }
+
+            var allNumeric = true;
+            for (var i = 0; i < values.length; i++) {
+                if (values[i] === "" || isNaN(values[i])) {
+                    allNumeric = false;
+                    break;
+                }
+            }
+
+            if (!allNumeric) {
+                // Enhanced highlighting for NG rows
+                $tr.css({
+                    "border": "2px solid red",
+                    "background-color": "#ffebee"
+                });
+                ngDetected = true;
+                CheckListResult.push({
+                    SectionId: SectionId,
+                    InspectionId: InspectionId,
+                    Value1: values[0],
+                    Value2: values[1],
+                    Value3: values[2],
+                    Value4: values[3],
+                    Value5: values[4]
+                });
+                return true;
+            }
+
+            var specResult = null;
+            $.ajax({
+                type: "GET",
+                url: "/CheckList/GetFromByA246CCMMC1DataForValidation",
+                data: { ProjectId: ProjectId, LineId: LineId, MachineId: MachineId, SectionId: SectionId },
+                dataType: "json",
+                async: false,
+                success: function (spec) {
+                    specResult = spec;
+                },
+                error: function () {
+                    alert("Failed to get spec range for SectionId " + SectionId);
+                }
+            });
+
+            if (specResult === null || isNaN(specResult.StartSpec) || isNaN(specResult.EndSpec)) {
+                // Enhanced highlighting for NG rows
+                $tr.css({
+                    "border": "2px solid red",
+                    "background-color": "#ffebee"
+                });
+                ngDetected = true;
+                CheckListResult.push({
+                    SectionId: SectionId,
+                    InspectionId: InspectionId,
+                    Value1: values[0],
+                    Value2: values[1],
+                    Value3: values[2],
+                    Value4: values[3],
+                    Value5: values[4]
+                });
+                return true;
+            }
+
+            var StartSpec = parseFloat(specResult.StartSpec);
+            var EndSpec = parseFloat(specResult.EndSpec);
+
+            var allInSpec = true;
+            for (var j = 0; j < values.length; j++) {
+                var numVal = parseFloat(values[j]);
+                if (numVal < StartSpec || numVal > EndSpec) {
+                    allInSpec = false;
+                    break;
+                }
+            }
+
+            if (!allInSpec) {
+                // Enhanced highlighting for NG rows
+                ngDetected = true;
+                $tr.css({
+                    "border": "2px solid red",
+                    "background-color": "#ffebee"
+                });
+            } else {
+                // Visual indication for good rows
+                $tr.css({
+                    "border": "2px solid green",
+                    "background-color": "#e8f5e9"
+                });
+            }
+
+            // Include only rows where some data is entered
+            CheckListResult.push({
+                SectionId: SectionId,
+                InspectionId: InspectionId,
+                Value1: values[0],
+                Value2: values[1],
+                Value3: values[2],
+                Value4: values[3],
+                Value5: values[4]
+            });
+        });
+
+        if (CheckListResult.length === 0) {
+            alert("No entered data to save.");
+            return;
+        }
+
+        if (ngDetected) {
+            alert("NG values detected in some entered rows.");
+
+            var proceed = confirm("Do you want to proceed and save ALL entered rows (including NG)?");
+            if (!proceed) {
+                alert("Save operation cancelled by user.");
+                return;
+            }
+        }
+
+        var reqListObj =
+            {
+                A246CCMMC1CheckListResults: CheckListResult,
+                LineId: LineId,
+                ProjectId: ProjectId,
+                ProdLineLeader: ProdLineLeader,
+                CheckedBy: CheckedBy,
+                ApprovedBy: ApprovedBy,
+                ModelId: ModelId,
+                PartId: PartId
+            };
+
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: "/CheckList/SaveA246CCMMCCheckList1",
+            data: JSON.stringify(reqListObj),
+            success: function () {
+                alert("Checklist saved successfully.");
+                window.location.reload();
+            },
+            error: function () {
+                alert("An error occurred while saving.");
+            }
+        });
+    }
+</script>*@
+
+

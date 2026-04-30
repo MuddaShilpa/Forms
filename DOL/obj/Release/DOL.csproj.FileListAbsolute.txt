@@ -1,0 +1,30 @@
+G:\MyProject\Forms\DOL\bin\Release\DOL.dll
+G:\MyProject\Forms\DOL\bin\Release\DOL.pdb
+G:\MyProject\Forms\DOL\obj\Release\DOL.csprojResolveAssemblyReference.cache
+G:\MyProject\Forms\DOL\obj\Release\DOL.dll
+G:\MyProject\Forms\DOL\obj\Release\DOL.pdb
+E:\MyProject\Forms\DOL\bin\Release\DOL.dll
+E:\MyProject\Forms\DOL\bin\Release\DOL.pdb
+E:\MyProject\Forms\DOL\obj\Release\DOL.csprojResolveAssemblyReference.cache
+E:\MyProject\Forms\DOL\obj\Release\DOL.dll
+E:\MyProject\Forms\DOL\obj\Release\DOL.pdb
+D:\Hemanth\Forms\Forms\DOL\bin\Release\DOL.dll
+D:\Hemanth\Forms\Forms\DOL\bin\Release\DOL.pdb
+D:\Hemanth\Forms\Forms\DOL\obj\Release\DOL.csprojResolveAssemblyReference.cache
+D:\Hemanth\Forms\Forms\DOL\obj\Release\DOL.dll
+D:\Hemanth\Forms\Forms\DOL\obj\Release\DOL.pdb
+D:\New Hemanth\Forms\Forms\DOL\bin\Release\DOL.dll
+D:\New Hemanth\Forms\Forms\DOL\bin\Release\DOL.pdb
+D:\New Hemanth\Forms\Forms\DOL\obj\Release\DOL.csprojResolveAssemblyReference.cache
+D:\New Hemanth\Forms\Forms\DOL\obj\Release\DOL.dll
+D:\New Hemanth\Forms\Forms\DOL\obj\Release\DOL.pdb
+D:\New Manoj\Forms\DOL\bin\Release\DOL.dll
+D:\New Manoj\Forms\DOL\bin\Release\DOL.pdb
+D:\New Manoj\Forms\DOL\obj\Release\DOL.csprojResolveAssemblyReference.cache
+D:\New Manoj\Forms\DOL\obj\Release\DOL.dll
+D:\New Manoj\Forms\DOL\obj\Release\DOL.pdb
+D:\New Forms\Forms\DOL\bin\Release\DOL.dll
+D:\New Forms\Forms\DOL\bin\Release\DOL.pdb
+D:\New Forms\Forms\DOL\obj\Release\DOL.csprojResolveAssemblyReference.cache
+D:\New Forms\Forms\DOL\obj\Release\DOL.dll
+D:\New Forms\Forms\DOL\obj\Release\DOL.pdb

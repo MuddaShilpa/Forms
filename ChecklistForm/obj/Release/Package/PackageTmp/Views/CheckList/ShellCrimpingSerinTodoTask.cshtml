@@ -1,0 +1,687 @@
+﻿@model ChecklistForm.Models.WorkFlowViewModel
+@{
+    ViewBag.Title = "ShellCrimpingSerinTodoTask";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Fixed CSS for DataTables */
+    #example1 {
+        width: 100% !important;
+        border-collapse: collapse;
+    }
+
+    #example1_wrapper {
+        padding: 10px;
+        overflow: auto;
+    }
+
+    .dataTables_filter {
+        margin-bottom: 10px;
+        float: right;
+    }
+
+        .dataTables_filter input {
+            margin-left: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            padding: 5px 8px;
+            width: 200px;
+        }
+
+    .dataTables_length {
+        margin-bottom: 10px;
+        float: left;
+    }
+
+        .dataTables_length select {
+            margin-left: 5px;
+            margin-right: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            padding: 4px;
+        }
+
+    .dataTables_info {
+        margin-top: 10px;
+        float: left;
+    }
+
+    .dataTables_paginate {
+        margin-top: 10px;
+        float: right;
+    }
+
+        .dataTables_paginate .paginate_button {
+            padding: 5px 10px;
+            margin-left: 2px;
+            margin-right: 2px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+            .dataTables_paginate .paginate_button.current {
+                background-color: #337ab7;
+                color: white;
+                border: 1px solid #2e6da4;
+            }
+
+    .padding {
+        padding: 10px;
+    }
+
+    /* Fix for checkbox alignment */
+    #example1 th input[type="checkbox"] {
+        margin: 0;
+    }
+
+    /* Fix for the query textarea */
+    #Qurey {
+        resize: vertical;
+        min-height: 80px;
+        margin-top: 20px;
+    }
+
+    /* Loading indicator */
+    .loader {
+        display: none;
+        border: 5px solid #f3f3f3;
+        border-radius: 50%;
+        border-top: 5px solid #3498db;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: 10px auto;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Box styling */
+    .box {
+        border: 1px solid #d2d6de;
+        border-radius: 3px;
+        background: #ffffff;
+        margin-bottom: 20px;
+        width: 100%;
+        box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    }
+
+    .box-header {
+        color: #444;
+        display: block;
+        padding: 10px;
+        position: relative;
+        border-bottom: 1px solid #f4f4f4;
+    }
+
+    .box-body {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 3px;
+        border-bottom-left-radius: 3px;
+        padding: 10px;
+    }
+
+    .btn-primary {
+        color: #fff;
+        background-color: #337ab7;
+        border-color: #2e6da4;
+        padding: 6px 12px;
+        border-radius: 3px;
+        cursor: pointer;
+    }
+
+    .form-control {
+        border: 1px solid #d2d6de;
+        border-radius: 3px;
+        padding: 6px 12px;
+        width: 100%;
+    }
+
+    .table {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 20px;
+        border-spacing: 0;
+        border-collapse: collapse;
+    }
+
+    .table-bordered {
+        border: 1px solid #ddd;
+    }
+
+        .table-bordered th,
+        .table-bordered td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            line-height: 1.42857143;
+            vertical-align: top;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: #f5f5f5;
+    }
+
+    /* Filter controls styling */
+    .filter-container {
+        margin-bottom: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        align-items: center;
+        padding: 10px;
+        background-color: #f9f9f9;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+    }
+
+    .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .filter-label {
+        font-weight: bold;
+        min-width: 50px;
+    }
+
+    .filter-select {
+        width: 180px;
+        padding: 6px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background-color: white;
+    }
+
+    .filter-button {
+        background-color: #f4f4f4;
+        border: 1px solid #ccc;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        .filter-button:hover {
+            background-color: #e9e9e9;
+        }
+</style>
+
+<div class="box box-solid box-default">
+    <div class="box-header">
+        <h3 class="box-title">ShellCrimping Data Inspection</h3>
+        <div class="box-tools pull-right">
+            <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
+                <i class="fa fa-minus"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="box-body ">
+        @using (Html.BeginForm("ShellCrimpingSerinTodoTask", "CheckList", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+        {
+            @Html.AntiForgeryToken()
+
+            {
+                Html.RenderPartial("_ErrorMessage");
+            }
+
+            <!-- Filter Controls -->
+            @*<div class="filter-container">
+                    <div class="filter-group">
+                        <span class="filter-label">Shift:</span>
+                        <select id="shiftFilter" class="filter-select">
+                            <option value="">All Shifts</option>
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">Line:</span>
+                        <select id="lineFilter" class="filter-select">
+                            <option value="">All Lines</option>
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <button type="button" id="clearFilters" class="filter-button">Clear Filters</button>
+                </div>*@
+
+            <div class="box padding ">
+                <table id="example1" class="table table-bordered table-hover" role="grid" aria-describedby="example1_info">
+                    <thead>
+                        <tr role="row">
+                            <td style="display:none;">
+                                Pid
+                            </td>
+                            <td style="display:none;">
+                                ResultId
+                            </td>
+                            <td style="display:none;">
+                                TaskId
+                            </td>
+                            <td style="display:none;">
+                                ApproveId
+                            </td>
+                            <td style="display:none;">
+                                ApproveName
+                            </td>
+
+
+                            <th>
+                                Date
+                            </th>
+                            <th>
+                                Project
+                            </th>
+                            <th>
+                                Shift
+                            </th>
+                            <th>
+                                Line
+                            </th>
+                            <th>
+                                Part Number
+                            </th>
+                            <th>
+                                Machine
+                            </th>
+                            <th>
+                                Work Station
+                            </th>
+                            <th>
+                                Inspection Project
+                            </th>
+                            <th>
+                                Inspection Specifications
+                            </th>
+                            <th>
+                                Frequency
+                            </th>
+                            <th>
+                                Section
+                            </th>
+                            <th>
+                                Value1
+                            </th>
+                            <th>
+                                Value2
+                            </th>
+                            <th>
+                                Value3
+                            </th>
+                            <th>
+                                Value4
+                            </th>
+                            <th>
+                                Value5
+                            </th>
+                            <th>
+                                <input type="checkbox" id="selectAll" name="selectAll" />
+                            </th>
+                            <th>
+                                Inspection Result
+                            </th>
+                            <th>
+                                IPQC LineLeader
+                            </th>
+                            <th>
+                                Production LineLeader
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @foreach (System.Data.DataRow binRow in Model.WorkFlowList.Rows)
+                        {
+                            <tr>
+
+                                <td style="display:none;">
+                                    @binRow["Pid"].ToString()
+                                </td>
+                                <td style="display:none;">
+                                    @binRow["ResultId"].ToString()
+                                </td>
+                                <td style="display:none;">
+                                    @binRow["TaskId"].ToString()
+                                </td>
+                                <td style="display:none;">
+                                    @binRow["ApproveId"].ToString()
+                                </td>
+                                <td style="display:none;">
+                                    @binRow["ApproveName"].ToString()
+                                </td>
+
+
+                                <td>
+                                    @DateTime.Parse(binRow["CreateDate"].ToString()).ToString("dd-MM-yyyy")
+                                </td>
+
+                                <td>
+                                    @binRow["ProjectName"].ToString()
+                                </td>
+                                <td class="shift-column">
+                                    @binRow["ShiftName"].ToString()
+                                </td>
+                                <td class="line-column">
+                                    @binRow["LineName"].ToString()
+                                </td>
+
+                                <td>
+                                    @binRow["Part"].ToString()
+                                </td>
+
+                                <td>
+                                    @binRow["Machine"].ToString()
+                                </td>
+                                <td>
+                                    @binRow["WorkStation"].ToString()
+                                </td>
+
+                                <td>
+                                    @binRow["InspectionProject"].ToString()
+                                </td>
+
+                                <td>
+                                    @binRow["InspectionSpecifications"].ToString()
+                                </td>
+
+                                <td>
+                                    @binRow["Frequency"].ToString()
+                                </td>
+                                <td>
+                                    @binRow["Section"].ToString()
+                                </td>
+
+                                <td>
+                                    @binRow["Value1"].ToString()
+                                </td>
+                                <td>
+                                    @binRow["Value2"].ToString()
+                                </td>
+                                <td>
+                                    @binRow["Value3"].ToString()
+                                </td>
+                                <td>
+                                    @binRow["Value4"].ToString()
+                                </td>
+                                <td>
+                                    @binRow["Value5"].ToString()
+                                </td>
+                                <td>
+                                    <input type="checkbox" id="@binRow["Pid"].ToString()" class="checkboxes" name="chk" value="@binRow["ResultId"].ToString()" />
+                                </td>
+                                <td>
+                                    @binRow["InspectionResults"].ToString()
+                                </td>
+                                <td>
+                                    @binRow["IpqcLineLeader"].ToString()
+                                </td>
+                                <td>
+                                    @binRow["ProdLineLeader"].ToString()
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="row padding">
+                <div class="col-lg-offset-3 col-md-3 col-sm-2 col-xs-0">
+                    <label>Query</label>
+                    <textarea class="form-control" rows="3" placeholder="Enter ..." spellcheck="false" id="Qurey"></textarea>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-4">
+                </div>
+            </div>
+
+            <div class="row padding">
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-0">
+                </div>
+
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-4">
+                </div>
+                <div class="col-lg-4 col-md-2 col-sm-2 col-xs-0">
+                    <button type="button" id="Approve" onclick="Approval()" class="btn btn-primary">Approve</button>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-1">
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div id="dialog-upload" title="Upload Images" style="display:none;" class="form-control">
+</div>
+
+<!-- Add DataTables CSS and JS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/dataTables.bootstrap.min.css">
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="~/Scripts/jquery-ui-1.12.2.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.25/js/dataTables.bootstrap.min.js"></script>
+
+<script>
+    // Store the DataTable instance
+    var dataTable;
+
+    // Initialize DataTables with proper configuration
+    $(document).ready(function () {
+        // Check if DataTable is already initialized
+        if ($.fn.DataTable.isDataTable('#example1')) {
+            // If already initialized, destroy it first
+            $('#example1').DataTable().destroy();
+            $('#example1').empty();
+        }
+
+        // Initialize DataTable
+        dataTable = $('#example1').DataTable({
+            "scrollX": true,
+            "responsive": true,
+            "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+            "pageLength": 10,
+            "dom": '<"top"lfr>t<"bottom"ip><"clear">',
+            "initComplete": function (settings, json) {
+                console.log('DataTable initialized successfully');
+
+                // Populate the filter dropdowns
+                populateFilters();
+            }
+        });
+
+        $('#selectAll').click(function () {
+            if (this.checked) {
+                $(".checkboxes").prop("checked", true);
+            } else {
+                $(".checkboxes").prop("checked", false);
+            }
+        });
+
+        // Set up filter event handlers
+        $('#shiftFilter, #lineFilter').change(function () {
+            filterTable();
+        });
+
+        // Clear filters button
+        $('#clearFilters').click(function () {
+            $('#shiftFilter, #lineFilter').val('');
+            filterTable();
+        });
+    });
+
+    // Function to populate filter dropdowns with unique values
+    function populateFilters() {
+        // Get unique shift values from the table data
+        var shiftValues = [];
+        $('.shift-column').each(function () {
+            var value = $(this).text().trim();
+            if (value && shiftValues.indexOf(value) === -1) {
+                shiftValues.push(value);
+            }
+        });
+
+        // Sort and populate shift filter
+        shiftValues.sort();
+        var shiftFilter = $('#shiftFilter');
+        shiftValues.forEach(function (value) {
+            shiftFilter.append($('<option>', {
+                value: value,
+                text: value
+            }));
+        });
+
+        // Get unique line values from the table data
+        var lineValues = [];
+        $('.line-column').each(function () {
+            var value = $(this).text().trim();
+            if (value && lineValues.indexOf(value) === -1) {
+                lineValues.push(value);
+            }
+        });
+
+        // Sort and populate line filter
+        lineValues.sort();
+        var lineFilter = $('#lineFilter');
+        lineValues.forEach(function (value) {
+            lineFilter.append($('<option>', {
+                value: value,
+                text: value
+            }));
+        });
+    }
+
+    // Function to filter the table based on selected values
+    function filterTable() {
+        var shiftValue = $('#shiftFilter').val();
+        var lineValue = $('#lineFilter').val();
+
+        // Combine filters with AND logic
+        dataTable.columns().search(''); // Clear all searches
+
+        if (shiftValue) {
+            dataTable.column(2).search('^' + shiftValue + '$', true, false); // Exact match
+        }
+
+        if (lineValue) {
+            dataTable.column(3).search('^' + lineValue + '$', true, false); // Exact match
+        }
+
+        dataTable.draw();
+    }
+
+    function showLoader(form) {
+        // Show loading indicator
+        $('.loader').show();
+        return true;
+    }
+
+    function openUploadDialog(leave, employeeid) {
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: "/WorkFlow/FlowTask",
+            data: JSON.stringify({ Leaveid: leave, empId: employeeid }),
+            dataType: "html",
+            success: function (data) {
+                $('#dialog-upload').html(data);
+            },
+            error: function () {
+                // alert('error');
+            }
+        });
+        dialogOpen();
+    }
+
+    function dialogOpen() {
+        $("#dialog-upload").dialog({
+            modal: false,
+            width: 600,
+            height: 800,
+            buttons: {
+                Cancel: function () {
+                    $(this).dialog("close");
+                }
+            }
+        });
+    }
+
+    function Approval() {
+        var Qurey = $("#Qurey").val();
+        if (Qurey != "") {
+            var isflag = false;
+            var WorkFlowViewModel = [];
+            var J = 0;
+
+            // Loop through each checkbox in the visible rows only
+            dataTable.$('.checkboxes:checked').each(function () {
+                isflag = true;
+                var checkbox = $(this);
+                var row = checkbox.closest('tr');
+
+                var Pid = row.find('td:eq(0)').text().trim();
+                var ResultId = row.find('td:eq(1)').text().trim();
+                var TaskId = row.find('td:eq(2)').text().trim();
+                var ApproveId = row.find('td:eq(3)').text().trim();
+                var ApproveName = row.find('td:eq(4)').text().trim();
+
+                WorkFlowViewModel[J] = {
+                    'Pid': Pid,
+                    'ResultId': ResultId,
+                    'TaskId': TaskId,
+                    'ApproveName': ApproveName,
+                    'ApproveId': ApproveId,
+                    'Reason': Qurey
+                };
+                J++;
+            });
+
+            if (isflag) {
+                var reqListObj = new Object();
+                reqListObj.viewModelsResult = WorkFlowViewModel;
+
+                if (WorkFlowViewModel.length > 0) {
+                    // Show loading indicator
+                    $('.loader').show();
+
+                    $.ajax({
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        url: "/CheckList/ShellCrimpingSerinApprove",
+                        data: JSON.stringify(reqListObj),
+                        success: function (data) {
+                            // Hide loading indicator
+                            $('.loader').hide();
+                            window.location.reload();
+                        },
+                        error: function () {
+                            // Hide loading indicator
+                            $('.loader').hide();
+                            alert('An error occurred during approval.');
+                        }
+                    });
+                } else {
+                    alert("At least one checkbox needed to select");
+                }
+            } else {
+                alert("Please select at least one checkbox");
+                return false;
+            }
+        } else {
+            alert("Please enter a query");
+        }
+    }
+</script>
+
+<!-- Loading indicator -->
+<div class="loader"></div>

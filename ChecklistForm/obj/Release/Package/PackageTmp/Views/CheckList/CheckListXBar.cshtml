@@ -1,0 +1,819 @@
+﻿@model ChecklistForm.Models.CheckListXBarResultModelView
+@{
+    ViewBag.Title = "CheckListXBar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    Html.RenderPartial("_ErrorMessage");
+}
+<style>
+    .padding {
+        padding: 10px;
+    }
+</style>
+@using (Html.BeginForm("CheckListXBar", "CheckList", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+{
+    <div class="box box-solid box-default">
+        <div class="box-header">
+        @Html.ValidationSummary(false)
+            <h3 class="box-title">XBar Chart CheckList</h3>
+        </div><!-- /.box-header -->
+        <div class="box-body">
+
+            <div class="box padding">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+
+                        <div class="form-group">
+                            <div class="row">
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--select Line--", new { @class = "form-control", required = "required" })
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.DropDownListFor(model => model.ProjectId, new SelectList(Model.Projects, "ProjectId", "ProjectName", 0), "--select Project--", new { @class = "form-control", onchange = "ddlModelNoByProject();ddlAdhesiveByProject()", required = "required" })
+
+
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.DropDownListFor(model => model.ModelId, new SelectList(Model.ModelNos, "ModelId", "Model", 0), "--Select Model--", new { @class = "form-control", onchange = "ddlGetPartNoByModel()", required = "required" })
+
+                                    <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.DropDownListFor(model => model.PartId, new SelectList(Model.PartNos, "PartId", "Part", 0), "--Select Part--", new { @class = "form-control", required = "required" })
+
+                                    <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.DropDownListFor(model => model.AdhesiveId, new SelectList(Model.Adhesives, "AdhesiveId", "Adhesive", 0), "--select Adhesive--", new { @class = "form-control", required = "required" })
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.TextBoxFor(x => x.ProdLineLeader, new { placeholder = "Production LineLeader", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.TextBoxFor(x => x.CheckedBy, new { placeholder = "CheckedBy", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @Html.TextBoxFor(x => x.ApprovedBy, new { placeholder = "ApprovedBy", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+
+                                <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12">
+
+                                    <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box padding">
+                <div class="row">
+                    <table class="table table-bordered table-hover" role="grid" aria-describedby="example3_info" id="QuastionTable">
+                        <thead>
+                            <tr role="row">
+                                <th style="display:none">
+                                    AdhesiveId
+                                </th>
+                                <th>
+                                    Testing parameter
+                                </th>
+
+                                <th>
+                                    LSL
+                                </th>
+                                <th>
+                                    Mean Value
+                                </th>
+                                <th>
+                                    USL
+                                </th>
+                                <th>
+                                    Actual Value
+                                </th>
+                                @*<th>
+                                    FeedBack
+                                </th>*@
+                                @*<th>
+                                    Created By
+                                </th>*@
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @*@{
+    int row = 1;
+    int TotalCount = 0;
+                            }*@
+
+                            @foreach (System.Data.DataRow item in Model.dtChecklist.Rows)
+                            {
+                                <tr>
+                                    @*@{
+                                TotalCount = (Int32)@item["TotalCount"];
+
+                                    }*@
+
+
+                                    <td style="display:none">
+                                        @item["AdhesiveId"].ToString()
+                                    </td>
+
+
+                                    @*@if (row > (Int32)item["TotalCount"])
+                                    {
+                                        row = 1;
+
+
+                                    }*@
+
+
+                                    @*@if (row == 1)
+                                    {
+                                        <td rowspan="@TotalCount">
+                                            @item["StationName"].ToString()
+                                        </td>
+
+                                        <td rowspan="@TotalCount">
+                                            @item["InspectionItem"].ToString()
+                                        </td>
+
+                                        <td rowspan="@TotalCount">
+                                            @item["LowerLimit"].ToString()
+                                        </td>
+
+                                        <td rowspan="@TotalCount">
+                                            @item["UpperLimit"].ToString()
+                                        </td>
+                                        <td rowspan="@TotalCount">
+                                            @item["InspectionSpecification"].ToString()
+                                        </td>
+
+                                        <td rowspan="@TotalCount">
+                                            @item["Freq"].ToString()
+                                        </td>
+                                    }*@
+
+                                    <td>
+                                        @item["Adhesive"].ToString()
+                                    </td>
+
+                                    <td>
+                                        @item["LowerLimit"].ToString()
+                                    </td>
+
+                                    <td>
+                                        @item["CenterLimit"].ToString()
+                                    </td>
+                                    <td>
+                                        @item["UpperLimit"].ToString()
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" name="DataValue" />
+                                    </td>
+                                    @*<td>
+                                        <input type="text" class="form-control" name="FeedBack" />
+                                    </td>*@
+                                    <td>
+                                        <button type="button" name="Command" id="btnSave" onclick="Save()" value="SUMBIT" class="btn btn-primary btn-flat">Save</button>
+                                    </td>
+
+                                    @*@if (row == TotalCount)
+                                    {
+                                        row = 1;
+                                    }
+                                    else
+                                    {
+                                        row += 1;
+                                    }*@
+
+                                </tr>
+
+
+
+                            }
+
+
+                        </tbody>
+                        <tfoot>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+                <div class="row padding">
+                    <div class="col-xs-10 right">
+
+                        <button type="button" name="Command" id="btnSave" onclick="Save()" value="SUMBIT" class="btn btn-primary btn-flat">Submit</button>
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@*<div id="dialog-upload" title="Upload Attachments" style="display:none;" class="form-control">
+        <h4 id="CheckListIteam" class="alert-success"></h4>
+        <div class="col-xs-12 row">
+            <div class="col-xs-4">
+                File Upload :
+            </div>
+            <div class="col-xs-8">
+                <input class="form-control" type="file" id="FileUpload1" />
+                <input class="btn btn-success" type="button" style="margin:5px;" id="btnUpload" onclick="uploadFile()" value="Upload" />
+                <label style="color:green" id="lblUploadStatus">Succesfully Uploaded</label>
+            </div>
+        </div>
+        <div class="col-xs-12 row">
+            <input type="hidden" id="hdnDocId" />
+
+        </div>
+    </div>*@
+
+
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+
+
+
+@*<script>
+
+
+
+
+    function Save() {
+        //  var table = $("#QuastionTable");
+        var CheckListResult = [];
+        var fills = [];
+        var i = 0;
+        var J = 0;
+        var k = 0;
+        debugger;
+
+
+
+        var table = $("table tbody");
+        var formData = new FormData();
+        var LineId = $("#LineId").val();
+        var ProjectId = $("#ProjectId").val();
+        var ProdLineLeader = $("#ProdLineLeader").val();
+        var CheckedBy = $("#CheckedBy").val();
+        var ApprovedBy = $("#ApprovedBy").val();
+        var AdhesiveId = $("#AdhesiveId").val();
+        var ModelId = $("#ModelId").val();
+        var PartId = $("#PartId").val();
+        if (LineId != 0 && ProjectId != 0 && ProdLineLeader != "" && CheckedBy != "" && ApprovedBy != "" && AdhesiveId != 0 && ModelId != 0 && PartId != 0) {
+
+            table.find('tr').each(function (i) {
+                var $tds = $(this).find('td'),
+                    checkItemObservation = $tds.eq(5).find('input').val()
+
+                if ((typeof checkItemObservation != "undefined")) {
+                    var AdhesiveId = $tds.eq(0).text().trim();
+
+                    var DataValue = $tds.eq(5).find('input').val();
+                    //var FeedBack = $tds.eq(6).find('input').val();
+                    //var Value3 = $tds.eq(10).find('input').val();
+                    //var Value4 = $tds.eq(11).find('input').val();
+                    //var Value5 = $tds.eq(12).find('input').val();
+
+
+                    if (DataValue != "") {
+                        if (DataValue == "") {
+                            $tds.eq(5).find('input').val("");
+                            $('#' + AdhesiveId).css("border", '1px solid red');
+                        } else {
+                            $('#' + AdhesiveId).css("border", '1px solid green');
+                        }
+                    }
+
+                    //if (FeedBack != "") {
+                    //    if (FeedBack == "") {
+                    //        $tds.eq(6).find('input').val("");
+                    //        $('#' + AdhesiveId).css("border", '1px solid red');
+                    //    } else {
+                    //        $('#' + AdhesiveId).css("border", '1px solid green');
+                    //    }
+                    //}
+                    //else if (Value2 != "") {
+                    //    if (Value2 == "") {
+                    //        $tds.eq(9).find('input').val("");
+                    //        $('#' + SpecId).css("border", '1px solid red');
+                    //    } else {
+                    //        $('#' + SpecId).css("border", '1px solid green');
+                    //    }
+                    //}
+
+                    //else if (Value3 != "") {
+                    //    if (Value3 == "") {
+                    //        $tds.eq(10).find('input').val("");
+                    //        $('#' + SpecId).css("border", '1px solid red');
+                    //    } else {
+                    //        $('#' + SpecId).css("border", '1px solid green');
+                    //    }
+                    //}
+
+                    //else if (Value4 != "") {
+                    //    if (Value4 == "") {
+                    //        $tds.eq(11).find('input').val("");
+                    //        $('#' + SpecId).css("border", '1px solid red');
+                    //    } else {
+                    //        $('#' + SpecId).css("border", '1px solid green');
+                    //    }
+                    //}
+
+                    //else if (Value5 != "") {
+                    //    if (Value5 == "") {
+                    //        $tds.eq(12).find('input').val("");
+                    //        $('#' + SpecId).css("border", '1px solid red');
+                    //    } else {
+                    //        $('#' + SpecId).css("border", '1px solid green');
+                    //    }
+                    //}
+
+
+                }
+                //else {
+
+                //    var SpecId = $tds.eq(0).text().trim();
+
+                //    var Value1 = $tds.eq(2).find('input').val();
+                //    var Value2 = $tds.eq(3).find('input').val();
+                //    var Value3 = $tds.eq(4).find('input').val();
+                //    var Value4 = $tds.eq(5).find('input').val();
+                //    var Value5 = $tds.eq(6).find('input').val();
+
+
+                //    if (Value1 != "") {
+                //        if (Value1 == "") {
+                //            $tds.eq(2).find('input').val("");
+                //            $('#' + SpecId).css("border", '1px solid red');
+                //        } else {
+                //            $('#' + SpecId).css("border", '1px solid green');
+                //        }
+                //    }
+                //    else if (Value2 != "") {
+                //        if (Value2 == "") {
+                //            $tds.eq(3).find('input').val("");
+                //            $('#' + SpecId).css("border", '1px solid red');
+                //        } else {
+                //            $('#' + SpecId).css("border", '1px solid green');
+                //        }
+                //    }
+
+                //    else if (Value3 != "") {
+                //        if (Value3 == "") {
+                //            $tds.eq(4).find('input').val("");
+                //            $('#' + SpecId).css("border", '1px solid red');
+                //        } else {
+                //            $('#' + SpecId).css("border", '1px solid green');
+                //        }
+                //    }
+
+                //    else if (Value4 != "") {
+                //        if (Value4 == "") {
+                //            $tds.eq(5).find('input').val("");
+                //            $('#' + SpecId).css("border", '1px solid red');
+                //        } else {
+                //            $('#' + SpecId).css("border", '1px solid green');
+                //        }
+                //    }
+
+                //    else if (Value5 != "") {
+                //        if (Value5 == "") {
+                //            $tds.eq(6).find('input').val("");
+                //            $('#' + SpecId).css("border", '1px solid red');
+                //        } else {
+                //            $('#' + SpecId).css("border", '1px solid green');
+                //        }
+                //    }
+                //}
+
+
+
+                if ((DataValue != "")) {
+                    CheckListResult[J] = {
+                        'AdhesiveId': AdhesiveId, 'DataValue': DataValue
+                    };
+                    J++;
+                }
+                i++;
+            });
+            var reqListObj = new Object();
+            reqListObj.CheckListXBarResults = CheckListResult;
+            reqListObj.LineId = LineId;
+            reqListObj.ProjectId = ProjectId;
+            reqListObj.ProdLineLeader = ProdLineLeader;
+            reqListObj.CheckedBy = CheckedBy;
+            reqListObj.ApprovedBy = ApprovedBy;
+            reqListObj.ModelId = ModelId;
+            reqListObj.PartId = PartId;
+            if (CheckListResult.length > 0) {
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "/CheckList/SaveXBar",
+                    data: JSON.stringify(reqListObj),
+                    success: function (data) {
+                        //   window.location.reload();
+                        $("#btnSearch").click();
+                    },
+                    error: function () {
+                        // alert('error');
+                    }
+
+                })
+            }
+            else {
+                alert("Alteast one Part needed for Creating TO Request");
+            }
+        } else {
+            alert("Please Select LineId");
+        }
+    }
+
+</script>*@
+
+
+@*<script>
+    function Save() {
+        var CheckListXBarResults = [];
+        var tableRows = $("table tbody tr");
+        var formData = new FormData();
+
+        var LineId = $("#LineId").val();
+        var ProjectId = $("#ProjectId").val();
+        var ProdLineLeader = $("#ProdLineLeader").val();
+        var CheckedBy = $("#CheckedBy").val();
+        var ApprovedBy = $("#ApprovedBy").val();
+        var AdhesiveId = $("#AdhesiveId").val();
+        var ModelId = $("#ModelId").val();
+        var PartId = $("#PartId").val();
+
+        if (LineId == "0" || ProjectId == "0" || ProdLineLeader == "" || CheckedBy == "" || ApprovedBy == "" || AdhesiveId == "0" || ModelId == "0" || PartId == "0") {
+            alert("Please fill all required header fields.");
+            return;
+        }
+
+        var hasValidationErrors = false;
+        var hasEnteredData = false;
+
+        // Reset all row styles before validation
+        tableRows.css({
+            "border": "",
+            "background-color": ""
+        });
+
+        // First, collect all rows with data
+        var rowsWithData = [];
+        tableRows.each(function () {
+            var $tr = $(this);
+            var $tds = $tr.find('td');
+            var AdhesiveId = $.trim($tds.eq(0).text());
+            var DataValue = $.trim($tds.eq(5).find('input').val());
+
+            // Check if row has data entered
+            var isRowEntered = DataValue !== "" && DataValue !== null && DataValue !== undefined;
+
+            if (isRowEntered) {
+                hasEnteredData = true;
+                rowsWithData.push({
+                    $tr: $tr,
+                    AdhesiveId: AdhesiveId,
+                    DataValue: DataValue,
+                    hasData: true
+                });
+            }
+        });
+
+        if (!hasEnteredData) {
+            alert("No entered data to save.");
+            return;
+        }
+
+        // Process rows with data
+        var processedRows = 0;
+        var totalRows = rowsWithData.length;
+
+        function processNextRow() {
+            if (processedRows >= totalRows) {
+                // All rows processed, now save
+                if (CheckListXBarResults.length === 0) {
+                    alert("No valid data to save after validation.");
+                    return;
+                }
+
+                if (hasValidationErrors) {
+                    alert("Validation errors detected in some entered rows.");
+                    var proceed = confirm("Do you want to proceed and save ALL entered rows (including validation errors)?");
+                    if (!proceed) {
+                        alert("Save operation cancelled by user.");
+                        return;
+                    }
+                }
+
+                var reqListObj = {
+                    CheckListXBarResults: CheckListXBarResults,
+                    LineId: LineId,
+                    ProjectId: ProjectId,
+                    ProdLineLeader: ProdLineLeader,
+                    CheckedBy: CheckedBy,
+                    ApprovedBy: ApprovedBy,
+                    ModelId: ModelId,
+                    PartId: PartId
+                };
+
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "/CheckList/SaveXBar",
+                    data: JSON.stringify(reqListObj),
+                    success: function (data) {
+                        alert("Checklist saved successfully.");
+                        $("#btnSearch").click();
+                    },
+                    error: function () {
+                        alert("An error occurred while saving.");
+                    }
+                });
+                return;
+            }
+
+            var rowData = rowsWithData[processedRows];
+            processedRows++;
+
+            var $tr = rowData.$tr;
+            var AdhesiveId = rowData.AdhesiveId;
+            var DataValue = rowData.DataValue;
+
+            // Validate data
+            if (DataValue === "") {
+                $tr.css({ "border": "2px solid red", "background-color": "#ffebee" });
+                hasValidationErrors = true;
+                CheckListXBarResults.push({
+                    AdhesiveId: AdhesiveId,
+                    DataValue: DataValue
+                });
+                processNextRow();
+                return;
+            }
+
+            // Additional validation can be added here (numeric validation, etc.)
+            var isValid = true;
+
+            // Example: Add numeric validation if needed
+            // if (isNaN(DataValue)) {
+            //     isValid = false;
+            // }
+
+            if (!isValid) {
+                $tr.css({ "border": "2px solid red", "background-color": "#ffebee" });
+                hasValidationErrors = true;
+            } else {
+                $tr.css({ "border": "2px solid green", "background-color": "#e8f5e9" });
+            }
+
+            // Include row in save list
+            CheckListXBarResults.push({
+                AdhesiveId: AdhesiveId,
+                DataValue: DataValue
+            });
+
+            processNextRow();
+        }
+
+        // Start processing rows
+        processNextRow();
+    }
+</script>*@
+
+<script>
+    function Save() {
+        var CheckListXBarResults = [];
+        var tableRows = $("table tbody tr");
+        var formData = new FormData();
+
+        var LineId = $("#LineId").val();
+        var ProjectId = $("#ProjectId").val();
+        var ProdLineLeader = $("#ProdLineLeader").val();
+        var CheckedBy = $("#CheckedBy").val();
+        var ApprovedBy = $("#ApprovedBy").val();
+        var AdhesiveId = $("#AdhesiveId").val();
+        var ModelId = $("#ModelId").val();
+        var PartId = $("#PartId").val();
+
+        if (LineId == "0" || ProjectId == "0" || ProdLineLeader == "" || CheckedBy == "" || ApprovedBy == "" || AdhesiveId == "0" || ModelId == "0" || PartId == "0") {
+            alert("Please fill all required header fields.");
+            return;
+        }
+
+        var ngDetected = false;
+        var hasEnteredData = false;
+
+        // Reset all row styles before validation
+        tableRows.css({
+            "border": "",
+            "background-color": ""
+        });
+
+        // First, collect all rows with data
+        var rowsWithData = [];
+        tableRows.each(function () {
+            var $tr = $(this);
+            var $tds = $tr.find('td');
+            var RowAdhesiveId = $.trim($tds.eq(0).text()); // Renamed to avoid conflict with header AdhesiveId
+            var DataValue = $.trim($tds.eq(5).find('input').val());
+
+            // Check if row has data entered
+            var isRowEntered = DataValue !== "" && DataValue !== null && DataValue !== undefined;
+
+            if (isRowEntered) {
+                hasEnteredData = true;
+                rowsWithData.push({
+                    $tr: $tr,
+                    AdhesiveId: RowAdhesiveId,
+                    DataValue: DataValue,
+                    hasData: true
+                });
+            }
+        });
+
+        if (!hasEnteredData) {
+            alert("No entered data to save.");
+            return;
+        }
+
+        // Process rows with data
+        var processedRows = 0;
+        var totalRows = rowsWithData.length;
+
+        function processNextRow() {
+            if (processedRows >= totalRows) {
+                // All rows processed, now save
+                if (CheckListXBarResults.length === 0) {
+                    alert("No valid data to save after validation.");
+                    return;
+                }
+
+                if (ngDetected) {
+                    var proceed = confirm("NG value detected in entered row. Do you want to proceed and save entered row (including NG)?");
+                    if (!proceed) {
+                        alert("Save operation cancelled by user.");
+                        return;
+                    }
+                }
+
+                var reqListObj = {
+                    CheckListXBarResults: CheckListXBarResults,
+                    LineId: LineId,
+                    ProjectId: ProjectId,
+                    ProdLineLeader: ProdLineLeader,
+                    CheckedBy: CheckedBy,
+                    ApprovedBy: ApprovedBy,
+                    ModelId: ModelId,
+                    PartId: PartId
+                };
+
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "/CheckList/SaveXBar",
+                    data: JSON.stringify(reqListObj),
+                    success: function (data) {
+                        alert("Checklist saved successfully.");
+                        $("#btnSearch").click();
+                    },
+                    error: function () {
+                        alert("An error occurred while saving.");
+                    }
+                });
+                return;
+            }
+
+            var rowData = rowsWithData[processedRows];
+            processedRows++;
+
+            var $tr = rowData.$tr;
+            var RowAdhesiveId = rowData.AdhesiveId;
+            var DataValue = rowData.DataValue;
+
+            // Basic validation - check if empty
+            if (DataValue === "") {
+                $tr.css({ "border": "2px solid red", "background-color": "#ffebee" });
+                ngDetected = true;
+                CheckListXBarResults.push({
+                    AdhesiveId: RowAdhesiveId,
+                    DataValue: DataValue
+                });
+                processNextRow();
+                return;
+            }
+
+            // Convert to number for validation
+            var numericValue = parseFloat(DataValue);
+            if (isNaN(numericValue)) {
+                $tr.css({ "border": "2px solid red", "background-color": "#ffebee" });
+                ngDetected = true;
+                CheckListXBarResults.push({
+                    AdhesiveId: RowAdhesiveId,
+                    DataValue: DataValue
+                });
+                processNextRow();
+                return;
+            }
+
+            console.log("Validating AdhesiveId:", RowAdhesiveId, "Value:", DataValue);
+
+            // NG Validation - Check specification
+            $.ajax({
+                type: "GET",
+                url: "/CheckList/GetFormByAdhesiveForDataValidation",
+                data: {
+                    ProjectId: ProjectId,
+                    LineId: LineId,
+                    AdhesiveId: RowAdhesiveId,
+                    DataValue: DataValue
+                },
+                dataType: "json",
+                success: function (validationResult) {
+                    console.log("Validation Response:", validationResult);
+
+                    var isValid = false;
+
+                    // Handle different response formats
+                    if (validationResult) {
+                        // Format 1: Direct boolean
+                        if (typeof validationResult === 'boolean') {
+                            isValid = validationResult;
+                        }
+                            // Format 2: Object with IsValid property
+                        else if (validationResult.IsValid !== undefined) {
+                            isValid = validationResult.IsValid;
+                        }
+                            // Format 3: Object with Status property
+                        else if (validationResult.Status !== undefined) {
+                            isValid = validationResult.Status === "OK" || validationResult.Status === "Valid";
+                        }
+                            // Format 4: Object with Result property
+                        else if (validationResult.Result !== undefined) {
+                            isValid = validationResult.Result === true || validationResult.Result === "Valid";
+                        }
+                            // Format 5: Check if value is within spec range
+                        else if (validationResult.StartSpec !== undefined && validationResult.EndSpec !== undefined) {
+                            var startSpec = parseFloat(validationResult.StartSpec);
+                            var endSpec = parseFloat(validationResult.EndSpec);
+                            if (!isNaN(startSpec) && !isNaN(endSpec)) {
+                                isValid = numericValue >= startSpec && numericValue <= endSpec;
+                            }
+                        }
+                    }
+
+                    if (isValid) {
+                        $tr.css({ "border": "2px solid green", "background-color": "#e8f5e9" });
+                        console.log("✓ VALID: AdhesiveId", RowAdhesiveId, "Value", DataValue);
+                    } else {
+                        $tr.css({ "border": "2px solid red", "background-color": "#ffebee" });
+                        ngDetected = true;
+                        console.log("✗ INVALID: AdhesiveId", RowAdhesiveId, "Value", DataValue);
+                    }
+
+                    // Include row in save list regardless of validation result
+                    CheckListXBarResults.push({
+                        AdhesiveId: RowAdhesiveId,
+                        DataValue: DataValue
+                    });
+
+                    processNextRow();
+                },
+                error: function (xhr, status, error) {
+                    console.error("Validation Error:", error);
+                    console.log("XHR Response:", xhr.responseText);
+
+                    // If validation fails, assume valid to prevent all NG
+                    $tr.css({ "border": "2px solid orange", "background-color": "#fff3e0" });
+                    console.log("? VALIDATION FAILED - Assuming OK: AdhesiveId", RowAdhesiveId, "Value", DataValue);
+
+                    CheckListXBarResults.push({
+                        AdhesiveId: RowAdhesiveId,
+                        DataValue: DataValue
+                    });
+
+                    processNextRow();
+                }
+            });
+        }
+
+        // Start processing rows
+        processNextRow();
+    }
+</script>

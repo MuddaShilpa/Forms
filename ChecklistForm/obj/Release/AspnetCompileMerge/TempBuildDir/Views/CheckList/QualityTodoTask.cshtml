@@ -1,0 +1,352 @@
+﻿@model ChecklistForm.Models.WorkFlowViewModel
+@{
+    ViewBag.Title = "QualityTodoTask";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Fixed DataTables styling (from SerinTodoTask) */
+    #example1 {
+        width: 100% !important;
+        border-collapse: collapse;
+    }
+
+    #example1_wrapper {
+        padding: 10px;
+        overflow: auto;
+    }
+
+    .dataTables_filter {
+        margin-bottom: 10px;
+        float: right;
+    }
+
+        .dataTables_filter input {
+            margin-left: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            padding: 5px 8px;
+            width: 200px;
+        }
+
+    .dataTables_length {
+        margin-bottom: 10px;
+        float: left;
+    }
+
+        .dataTables_length select {
+            margin-left: 5px;
+            margin-right: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            padding: 4px;
+        }
+
+    .dataTables_info {
+        margin-top: 10px;
+        float: left;
+    }
+
+    .dataTables_paginate {
+        margin-top: 10px;
+        float: right;
+    }
+
+        .dataTables_paginate .paginate_button {
+            padding: 5px 10px;
+            margin-left: 2px;
+            margin-right: 2px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+            .dataTables_paginate .paginate_button.current {
+                background-color: #337ab7;
+                color: white;
+                border: 1px solid #2e6da4;
+            }
+
+    .padding {
+        padding: 10px;
+    }
+
+    .box {
+        border: 1px solid #d2d6de;
+        border-radius: 3px;
+        background: #ffffff;
+        margin-bottom: 20px;
+        width: 100%;
+        box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    }
+
+    .box-header {
+        color: #444;
+        display: block;
+        padding: 10px;
+        position: relative;
+        border-bottom: 1px solid #f4f4f4;
+    }
+
+    .box-body {
+        padding: 10px;
+    }
+
+    .btn-primary, .btn-danger {
+        color: #fff;
+        border: none;
+        border-radius: 3px;
+        padding: 8px 14px;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background-color: #337ab7;
+    }
+
+    .btn-danger {
+        background-color: #d9534f;
+    }
+
+    .form-control {
+        border: 1px solid #d2d6de;
+        border-radius: 3px;
+        padding: 6px 12px;
+        width: 100%;
+    }
+
+    .hidden-col {
+        display: none !important;
+    }
+
+    .loader {
+        display: none;
+        border: 5px solid #f3f3f3;
+        border-radius: 50%;
+        border-top: 5px solid #3498db;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: 10px auto;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 80px;
+        margin-top: 10px;
+    }
+    .padding {
+        padding: 10px;
+    }
+</style>
+
+<div class="box box-solid box-default">
+    <div class="box-header">
+        <h3 class="box-title">SOP/POR To Do Task</h3>
+    </div>
+
+    <div class="box-body">
+        @using (Html.BeginForm("TodoTask", "CheckList", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+        {
+            @Html.AntiForgeryToken()
+            {
+                Html.RenderPartial("_ErrorMessage");
+            }
+
+            <div class="box padding">
+                <table id="example1" class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th class="hidden-col">Pid</th>
+                            <th class="hidden-col">FACAId</th>
+                            <th class="hidden-col">TaskId</th>
+                            <th class="hidden-col">Applicant</th>
+                            <th class="hidden-col">ApprovedId</th>
+                            <th><input type="checkbox" id="selectAll" /></th>
+                            <th>Project</th>
+                            <th>Line</th>
+                            <th>Station</th>
+                            <th>Activity Description</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th>Root Cause</th>
+                            <th>Corrective Action</th>
+                            @*<th style="display:none;">Preventive Action</th>*@
+                            @*<th>Image</th>*@
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (System.Data.DataRow binRow in Model.WorkFlowList.Rows)
+                        {
+                            <tr>
+                                <td class="hidden-col">@binRow["Pid"]</td>
+                                <td class="hidden-col">@binRow["FACAId"]</td>
+                                <td class="hidden-col">@binRow["TaskId"]</td>
+                                <td class="hidden-col">@binRow["Applicant"]</td>
+                                <td class="hidden-col">@binRow["TaskApproveId"]</td>
+                                <td><input type="checkbox" id="@binRow["Pid"]" class="checkboxes" name="chk" value="@binRow["FACAId"]" /></td>
+                                <td>@binRow["ProjectName"]</td>
+                                <td>@binRow["LineName"]</td>
+                                <td>@binRow["Module"]</td>
+                                <td>@binRow["Points"]</td>
+                                <td>@binRow["Status"]</td>
+                                <td>@binRow["Namee"]</td>
+                                <td>@binRow["RootCause"]</td>
+                                <td>@binRow["CorrectiveAction"]</td>
+                                @*<td style="display:none;">@binRow["PreventiveAction"]</td>*@
+                                @*<td>
+                                    @if (!string.IsNullOrEmpty(binRow["Image"].ToString()))
+                                    {
+                                        <a href="@Url.Action("Download", "CheckList", new { Image = binRow["Image"].ToString() })" target="_blank">
+                                            <img src="@Url.Content(binRow["Image"].ToString())" width="100" height="100" alt="Image" />
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <img src="../AdminStyle/dist/img/avatar5.png" width="80" height="80" alt="No Image" />
+                                    }
+                                </td>*@
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+    <div class="padding" style="display: flex; justify-content: center; align-items: center;">
+        <div class="col-md-4">
+            <label>Query</label>
+            <textarea class="form-control" rows="3" placeholder="Enter ..." id="Qurey"></textarea>
+        </div>
+    </div>
+
+            <div class="padding" style="text-align:center;">
+                <button type="button" id="Approve" onclick="Approval()" class="btn btn-primary">Approve</button>
+                <button type="button" id="Reject" onclick="Rejected()" class="btn btn-danger">Reject</button>
+            </div>
+        }
+    </div>
+</div>
+<div id="dialog-upload" title="Upload Images" style="display:none;" class="form-control">
+
+
+</div>
+
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-ui-1.12.2.min.js"></script>
+
+
+<script>
+    var dataTable;
+    $(document).ready(function () {
+        if ($.fn.DataTable.isDataTable('#example1')) {
+            $('#example1').DataTable().destroy();
+        }
+
+        dataTable = $('#example1').DataTable({
+            "scrollX": true,
+            "responsive": true,
+            "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+            "pageLength": 10,
+            "dom": '<"top"lfr>t<"bottom"ip><"clear">'
+        });
+
+        $('#selectAll').click(function () {
+            $(".checkboxes").prop("checked", this.checked);
+        });
+    });
+
+    function showLoader() {
+        $('.loader').show();
+        return true;
+    }
+
+    function Approval() {
+        var Qurey = $("#Qurey").val();
+        if (Qurey === "") {
+            alert("Please enter a query before approving.");
+            return;
+        }
+
+        var WorkFlowViewModel = [];
+        dataTable.$('.checkboxes:checked').each(function () {
+            var row = $(this).closest('tr');
+            var tds = row.find('td');
+            WorkFlowViewModel.push({
+                'Pid': tds.eq(0).text().trim(),
+                'FACAId': tds.eq(1).text().trim(),
+                'TaskId': tds.eq(2).text().trim(),
+                'Applicant': tds.eq(3).text().trim(),
+                'ApprovedId': tds.eq(4).text().trim(),
+                'Reason': Qurey
+            });
+        });
+
+        if (WorkFlowViewModel.length === 0) {
+            alert("Please select at least one checkbox.");
+            return;
+        }
+
+        $('.loader').show();
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: "/CheckList/QualityApprove",
+            data: JSON.stringify({ viewModelsResult: WorkFlowViewModel }),
+            success: function () {
+                $('.loader').hide();
+                window.location.reload();
+            }
+        });
+    }
+
+    function Rejected() {
+        var Qurey = $("#Qurey").val();
+        if (Qurey === "") {
+            alert("Please enter a query before rejecting.");
+            return;
+        }
+
+        var WorkFlowViewModel = [];
+        dataTable.$('.checkboxes:checked').each(function () {
+            var row = $(this).closest('tr');
+            var tds = row.find('td');
+            WorkFlowViewModel.push({
+                'Pid': tds.eq(0).text().trim(),
+                'FACAId': tds.eq(1).text().trim(),
+                'TaskId': tds.eq(2).text().trim(),
+                'Applicant': tds.eq(3).text().trim(),
+                'ApprovedId': tds.eq(4).text().trim(),
+                'Reason': Qurey
+            });
+        });
+
+        if (WorkFlowViewModel.length === 0) {
+            alert("Please select at least one checkbox.");
+            return;
+        }
+
+        $('.loader').show();
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: "/CheckList/QualityReject",
+            data: JSON.stringify({ viewModelsResult: WorkFlowViewModel }),
+            success: function () {
+                $('.loader').hide();
+                window.location.reload();
+            }
+        });
+    }
+</script>
+
+<div class="loader"></div>

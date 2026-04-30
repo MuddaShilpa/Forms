@@ -1,0 +1,139 @@
+G:\MyProject\Forms\BAL\bin\Debug\BAL.dll
+G:\MyProject\Forms\BAL\bin\Debug\BAL.pdb
+G:\MyProject\Forms\BAL\bin\Debug\DAL.dll
+G:\MyProject\Forms\BAL\bin\Debug\DOL.dll
+G:\MyProject\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+G:\MyProject\Forms\BAL\bin\Debug\Owin.dll
+G:\MyProject\Forms\BAL\bin\Debug\DAL.pdb
+G:\MyProject\Forms\BAL\bin\Debug\DOL.pdb
+G:\MyProject\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+G:\MyProject\Forms\BAL\obj\Debug\BAL.csprojResolveAssemblyReference.cache
+G:\MyProject\Forms\BAL\obj\Debug\BAL.dll
+G:\MyProject\Forms\BAL\obj\Debug\BAL.pdb
+D:\Manoj\Forms\BAL\bin\Debug\BAL.dll
+D:\Manoj\Forms\BAL\bin\Debug\BAL.pdb
+D:\Manoj\Forms\BAL\bin\Debug\DAL.dll
+D:\Manoj\Forms\BAL\bin\Debug\DOL.dll
+D:\Manoj\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+D:\Manoj\Forms\BAL\bin\Debug\Owin.dll
+D:\Manoj\Forms\BAL\bin\Debug\DAL.pdb
+D:\Manoj\Forms\BAL\bin\Debug\DOL.pdb
+D:\Manoj\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+D:\Manoj\Forms\BAL\obj\Debug\BAL.csprojResolveAssemblyReference.cache
+D:\Manoj\Forms\BAL\obj\Debug\BAL.dll
+D:\Manoj\Forms\BAL\obj\Debug\BAL.pdb
+E:\Forms\BAL\bin\Debug\BAL.dll
+E:\Forms\BAL\bin\Debug\BAL.pdb
+E:\Forms\BAL\bin\Debug\DAL.dll
+E:\Forms\BAL\bin\Debug\DOL.dll
+E:\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+E:\Forms\BAL\bin\Debug\Owin.dll
+E:\Forms\BAL\bin\Debug\DAL.pdb
+E:\Forms\BAL\bin\Debug\DOL.pdb
+E:\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+E:\Forms\BAL\obj\Debug\BAL.csprojResolveAssemblyReference.cache
+E:\Forms\BAL\obj\Debug\BAL.dll
+E:\Forms\BAL\obj\Debug\BAL.pdb
+D:\MyProject\Forms\BAL\obj\Debug\BAL.csprojResolveAssemblyReference.cache
+D:\MyProject\Forms\BAL\bin\Debug\BAL.dll
+D:\MyProject\Forms\BAL\bin\Debug\BAL.pdb
+D:\MyProject\Forms\BAL\bin\Debug\DAL.dll
+D:\MyProject\Forms\BAL\bin\Debug\DOL.dll
+D:\MyProject\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+D:\MyProject\Forms\BAL\bin\Debug\Owin.dll
+D:\MyProject\Forms\BAL\bin\Debug\DAL.pdb
+D:\MyProject\Forms\BAL\bin\Debug\DOL.pdb
+D:\MyProject\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+D:\MyProject\Forms\BAL\obj\Debug\BAL.dll
+D:\MyProject\Forms\BAL\obj\Debug\BAL.pdb
+E:\MyProject\Forms\BAL\bin\Debug\BAL.dll
+E:\MyProject\Forms\BAL\bin\Debug\BAL.pdb
+E:\MyProject\Forms\BAL\bin\Debug\DAL.dll
+E:\MyProject\Forms\BAL\bin\Debug\DOL.dll
+E:\MyProject\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+E:\MyProject\Forms\BAL\bin\Debug\Owin.dll
+E:\MyProject\Forms\BAL\bin\Debug\DAL.pdb
+E:\MyProject\Forms\BAL\bin\Debug\DOL.pdb
+E:\MyProject\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+E:\MyProject\Forms\BAL\obj\Debug\BAL.csprojResolveAssemblyReference.cache
+E:\MyProject\Forms\BAL\obj\Debug\BAL.dll
+E:\MyProject\Forms\BAL\obj\Debug\BAL.pdb
+D:\Old Data\MyProject\Forms\BAL\bin\Debug\BAL.dll
+D:\Old Data\MyProject\Forms\BAL\bin\Debug\BAL.pdb
+D:\Old Data\MyProject\Forms\BAL\bin\Debug\DAL.dll
+D:\Old Data\MyProject\Forms\BAL\bin\Debug\DOL.dll
+D:\Old Data\MyProject\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+D:\Old Data\MyProject\Forms\BAL\bin\Debug\Owin.dll
+D:\Old Data\MyProject\Forms\BAL\bin\Debug\DAL.pdb
+D:\Old Data\MyProject\Forms\BAL\bin\Debug\DOL.pdb
+D:\Old Data\MyProject\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+D:\Old Data\MyProject\Forms\BAL\obj\Debug\BAL.csprojResolveAssemblyReference.cache
+D:\Old Data\MyProject\Forms\BAL\obj\Debug\BAL.dll
+D:\Old Data\MyProject\Forms\BAL\obj\Debug\BAL.pdb
+D:\Hemanth\Forms\Forms\BAL\bin\Debug\BAL.dll
+D:\Hemanth\Forms\Forms\BAL\bin\Debug\BAL.pdb
+D:\Hemanth\Forms\Forms\BAL\bin\Debug\DAL.dll
+D:\Hemanth\Forms\Forms\BAL\bin\Debug\DOL.dll
+D:\Hemanth\Forms\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+D:\Hemanth\Forms\Forms\BAL\bin\Debug\Owin.dll
+D:\Hemanth\Forms\Forms\BAL\bin\Debug\DAL.pdb
+D:\Hemanth\Forms\Forms\BAL\bin\Debug\DOL.pdb
+D:\Hemanth\Forms\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+D:\Hemanth\Forms\Forms\BAL\obj\Debug\BAL.csprojResolveAssemblyReference.cache
+D:\Hemanth\Forms\Forms\BAL\obj\Debug\BAL.dll
+D:\Hemanth\Forms\Forms\BAL\obj\Debug\BAL.pdb
+D:\New Hemanth\Forms\Forms\BAL\bin\Debug\BAL.dll
+D:\New Hemanth\Forms\Forms\BAL\bin\Debug\BAL.pdb
+D:\New Hemanth\Forms\Forms\BAL\bin\Debug\DAL.dll
+D:\New Hemanth\Forms\Forms\BAL\bin\Debug\DOL.dll
+D:\New Hemanth\Forms\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+D:\New Hemanth\Forms\Forms\BAL\bin\Debug\Owin.dll
+D:\New Hemanth\Forms\Forms\BAL\bin\Debug\DAL.pdb
+D:\New Hemanth\Forms\Forms\BAL\bin\Debug\DOL.pdb
+D:\New Hemanth\Forms\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+D:\New Hemanth\Forms\Forms\BAL\obj\Debug\BAL.csprojResolveAssemblyReference.cache
+D:\New Hemanth\Forms\Forms\BAL\obj\Debug\BAL.dll
+D:\New Hemanth\Forms\Forms\BAL\obj\Debug\BAL.pdb
+D:\New Hemanth\Forms\BAL\bin\Debug\BAL.dll
+D:\New Hemanth\Forms\BAL\bin\Debug\BAL.pdb
+D:\New Hemanth\Forms\BAL\bin\Debug\DAL.dll
+D:\New Hemanth\Forms\BAL\bin\Debug\DOL.dll
+D:\New Hemanth\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+D:\New Hemanth\Forms\BAL\bin\Debug\Owin.dll
+D:\New Hemanth\Forms\BAL\bin\Debug\DAL.pdb
+D:\New Hemanth\Forms\BAL\bin\Debug\DOL.pdb
+D:\New Hemanth\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+D:\New Hemanth\Forms\BAL\obj\Debug\BAL.csprojResolveAssemblyReference.cache
+D:\New Hemanth\Forms\BAL\obj\Debug\BAL.dll
+D:\New Hemanth\Forms\BAL\obj\Debug\BAL.pdb
+D:\New Forms\Forms\BAL\bin\Debug\BAL.dll
+D:\New Forms\Forms\BAL\bin\Debug\BAL.pdb
+D:\New Forms\Forms\BAL\bin\Debug\DAL.dll
+D:\New Forms\Forms\BAL\bin\Debug\DOL.dll
+D:\New Forms\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+D:\New Forms\Forms\BAL\bin\Debug\Owin.dll
+D:\New Forms\Forms\BAL\bin\Debug\DAL.pdb
+D:\New Forms\Forms\BAL\bin\Debug\DOL.pdb
+D:\New Forms\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+D:\New Forms\Forms\BAL\obj\Debug\BAL.csprojResolveAssemblyReference.cache
+D:\New Forms\Forms\BAL\obj\Debug\BAL.dll
+D:\New Forms\Forms\BAL\obj\Debug\BAL.pdb
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\BAL.dll
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\BAL.pdb
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\DAL.dll
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\DOL.dll
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\Microsoft.Owin.dll
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\Microsoft.ReportViewer.Common.dll
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\Microsoft.ReportViewer.DataVisualization.dll
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\Microsoft.ReportViewer.ProcessingObjectModel.DLL
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\Microsoft.ReportViewer.WebForms.dll
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\Owin.dll
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\Microsoft.SqlServer.Types.dll
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\DAL.pdb
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\DOL.pdb
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\bin\Debug\Microsoft.Owin.xml
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\obj\Debug\BAL.csproj.AssemblyReference.cache
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\obj\Debug\BAL.csproj.CoreCompileInputs.cache
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\obj\Debug\BAL.csproj.CopyComplete
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\obj\Debug\BAL.dll
+E:\Manoj sir projects\QUALITY APPLICATION\New Forms\Forms\BAL\obj\Debug\BAL.pdb
